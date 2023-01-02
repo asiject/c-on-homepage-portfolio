@@ -227,6 +227,11 @@ export default function Ask() {
               placeholder={formatMessage({id: "ask.length.limit"})}
               value={text}
               onChange={e => setText(e.target.value)}
+              onKeyUp={e => {
+                if (e.target.value.length > 1000) {
+                  e.target.value = e.target.value.substring(0, 1000);
+                }
+              }}
             />
           </Box>
           <Box sx={askStyles.askContentHeader}>

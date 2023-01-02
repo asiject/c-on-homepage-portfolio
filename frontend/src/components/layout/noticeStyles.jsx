@@ -8,7 +8,7 @@ export const noticeStyles = {
   },
   contentBox: {
     width: "calc(100% - 48px)",
-    padding: "50px 24px 40px",
+    padding: "0px 24px 40px",
     // background: "url('/public/img/notice-background.webp') top center no-repeat",
     // backgroundSize: "cover",
   },
@@ -27,7 +27,7 @@ export const noticeStyles = {
     fontWeight: "800",
     textAlign: "center",
     color: "#333",
-    margin: "60px 0 0px",
+    margin: "60px 0 60px",
   },
   noticeTitle: {
     width: "100%",
@@ -150,4 +150,5 @@ export const noticeStyles = {
       margin: "0 auto",
     },
   },
+  none: {display: "none"},
 };

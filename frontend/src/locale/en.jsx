@@ -47,7 +47,7 @@ export default {
   "notice.written.date": "Date",
 
   "faq.faq": "FAQ",
-  "faq.place.holder": "input search words",
+  "faq.placeholder": "input search words",
 
   "ask.ask": "inquiries",
   "ask.title": "title",
@@ -69,6 +69,8 @@ export default {
 
   "company.address": "2-8 Baekseokdong 1ga-gil Dream Center, Jongno-gu, Seoul",
   // "company.copyright" : "ⓒ 2022 CCC VLM. All rights Reserved.",
-  "company.personal.information.processing.policy": "Personal information processing policy",
-  "company.service.usage.policy": "In-Service Community Usage Policy",
+  // "company.personal.information.processing.policy": "Personal information processing policy",
+  // "company.service.usage.policy": "In-Service Community Usage Policy",
+  "company.personal.information.processing.policy": "Privacy Policy",
+  "company.service.usage.policy": "Community Guidelines",
 };

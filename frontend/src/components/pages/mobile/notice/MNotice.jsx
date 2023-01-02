@@ -43,36 +43,38 @@ export default function MNotice() {
   const noticeListFunc = async () => {
     const noticeList = await getNoticeListQuery();
     setNoticeListQuery(noticeList);
-    setList(
-      noticeList?.map(notice => ({
-        id: notice.noticeid,
-        category: notice.category == "service" ? "서비스" : notice.category == "check" ? "점검 안내" : "공지 사항",
-        title: unescape(notice.title),
-        content: unescape(notice.content),
-        create_date: ymd(notice.create_date),
-      })),
-    );
-    if (id === undefined) {
-      setArticle({
-        id: noticeList[0].noticeid,
-        category: noticeList[0].category == "service" ? "서비스" : noticeList[0].category == "check" ? "점검 안내" : "공지 사항",
-        writer: noticeList[0].writer,
-        title: unescape(noticeList[0].title),
-        content: unescape(noticeList[0].content),
-        create_date: ymd(noticeList[0].create_date),
-      });
-    } else {
-      const notice = noticeList.filter(notice => notice.noticeid == id)[0];
-      setArticle({
-        id: notice.noticeid,
-        category: notice.category == "service" ? "서비스" : notice.category == "check" ? "점검 안내" : "공지 사항",
-        writer: notice.writer,
-        title: unescape(notice.title),
-        content: unescape(notice.content),
-        create_date: ymd(notice.create_date),
-      });
+    if (noticeList.length > 0) {
+      setList(
+        noticeList?.map(notice => ({
+          id: notice.noticeid,
+          category: notice.category == "service" ? "서비스" : notice.category == "check" ? "점검 안내" : "공지 사항",
+          title: unescape(notice.title),
+          content: unescape(notice.content),
+          create_date: ymd(notice.create_date),
+        })),
+      );
+      if (id === undefined) {
+        setArticle({
+          id: noticeList[0].noticeid,
+          category: noticeList[0].category == "service" ? "서비스" : noticeList[0].category == "check" ? "점검 안내" : "공지 사항",
+          writer: noticeList[0].writer,
+          title: unescape(noticeList[0].title),
+          content: unescape(noticeList[0].content),
+          create_date: ymd(noticeList[0].create_date),
+        });
+      } else {
+        const notice = noticeList.filter(notice => notice.noticeid == id)[0];
+        setArticle({
+          id: notice.noticeid,
+          category: notice.category == "service" ? "서비스" : notice.category == "check" ? "점검 안내" : "공지 사항",
+          writer: notice.writer,
+          title: unescape(notice.title),
+          content: unescape(notice.content),
+          create_date: ymd(notice.create_date),
+        });
+      }
+      window.scrollTo(0, 0);
     }
-    window.scrollTo(0, 0);
   };
 
   const onEnter = e => {
@@ -94,20 +96,20 @@ export default function MNotice() {
     <Box sx={MStyles.container}>
       <Box sx={MNoticeStyles.noticeBoxMobile}>
         <Box sx={MNoticeStyles.noticeHeader}>{formatMessage({id: "notice.header"})}</Box>
-        <Box sx={MNoticeStyles.contentBox}>
-          <Box sx={MNoticeStyles.noticeTitle}>
-            {article && article.id} : {article && `[${article.category}]`} ::{article && unescape(article.title)}
+        {article && (
+          <Box sx={article.id != undefined ? MNoticeStyles.contentBox : MNoticeStyles.none}>
+            <Box sx={MNoticeStyles.noticeTitle}>{article.id != undefined && `${article.id} [${article.category}] ${unescape(article.title)}`}</Box>
+            <Box sx={MNoticeStyles.noticeWritingInfo}>
+              <span>
+                {formatMessage({id: "notice.writer"})} : {article && article.writer}
+              </span>{" "}
+              {formatMessage({id: "notice.written.date"})} : {article && article.create_date}
+            </Box>
+            <Box sx={MNoticeStyles.noticeContent}>{article && <div dangerouslySetInnerHTML={{__html: unescape(article.content)}}></div>}</Box>
           </Box>
-          <Box sx={MNoticeStyles.noticeWritingInfo}>
-            <span>
-              {formatMessage({id: "notice.writer"})} : {article && article.writer}
-            </span>{" "}
-            {formatMessage({id: "notice.written.date"})} : {article && article.create_date}
-          </Box>
-          <Box sx={MNoticeStyles.noticeContent}>{article && <div dangerouslySetInnerHTML={{__html: unescape(article.content)}}></div>}</Box>
-        </Box>
+        )}
 
-        <Box sx={MNoticeStyles.listBox} ref={listRef}>
+        <Box sx={list.length > 0 ? MNoticeStyles.listBox : MNoticeStyles.none} ref={listRef}>
           {list &&
             rows.slice(OFFSET, OFFSET + LIMIT).map((notice, index) => {
               return (

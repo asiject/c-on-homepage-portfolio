@@ -8,7 +8,7 @@ export const MNoticeStyles = {
   },
   contentBox: {
     width: "calc(100% - 48px)",
-    padding: "50px 24px 40px",
+    padding: "0px 24px 40px",
   },
   contentBoxMobile: {
     width: "calc(100% - 48px)",
@@ -25,7 +25,7 @@ export const MNoticeStyles = {
     fontWeight: "800",
     textAlign: "center",
     color: "#333",
-    marginTop: "40px",
+    margin: "40px 0",
   },
   noticeTitle: {
     width: "100%",
@@ -131,4 +131,5 @@ export const MNoticeStyles = {
       margin: "0 auto",
     },
   },
+  none: {display: "none"},
 };

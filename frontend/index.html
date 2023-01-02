@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/src/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="기독교 메타버스 C-ON입니다" />
+  <meta name="keywords" content="C-ON, C - ON, Christian, 크리스천, 기독교인, 기독교 메타버스" />
+  <meta name="author" content="asiject" />
+  <meta name="og:site_name" content="C-ON" />
+  <meta name="theme-color" content="#73D6A4" />
+  <title>C - ON</title>
+</head>
+<style>
+  @import url('https://cdn.rawgit.com/moonspam/NanumSquare/master/nanumsquare.css');
+  @import url('https://webfontworld.github.io/naver/NanumSquareRound.css');
+
+  html {
+    overflow-y: scroll !important;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0 !important;
+    font-family: 'NanumSquareRound';
+  }
+
+  ul {
+    margin-block-start: 0;
+    margin-block-end: 0;
+    padding-inline-start: 0;
+  }
+
+  li {
+    list-style: none;
+  }
+
+  .ck-balloon-panel,
+  .ck-input-text {
+    z-index: 2000 !important;
+  }
+
+  #root {
+    overflow: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    -webkit-appearance: none;
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+    /* background-color: rgba(0, 0, 0, .5); */
+    -webkit-box-shadow: 0 0 1px rgba(255, 255, 255, .5);
+  }
+</style>
+
+<body>
+  <div id="root"></div>
+
+  <script type="module" src="./src/index.jsx"></script>
+</body>
+
+</html>
