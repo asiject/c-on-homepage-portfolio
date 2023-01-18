@@ -175,7 +175,9 @@ export const styles = {
       margin: "0 auto",
     },
     video: {
+      aspectRatio: "16/9",
       maxHeight: "60vh",
+      maxWidth: "106vh",
     },
     textAlign: "center",
   },
@@ -192,10 +194,11 @@ export const styles = {
     margin: "0 auto",
     img: {
       width: "100% !important",
+      maxWidth: "1148px",
       position: "relative",
       bottom: "-4px",
-      left: "50%",
-      transform: "translateX(-50%)",
+      // left: "50%",
+      // transform: "translateX(-50%)",
       margin: "0 auto",
     },
     textAlign: "center",
@@ -290,12 +293,10 @@ export const styles = {
       border: 0,
       overflow: "hidden",
       position: "relative",
-      boxShadow: "0px 3px 3px 0 rgba(0,0,0,0.3)",
       " > div > div": {
         display: "flex",
         position: "relative",
         top: "4px",
-        img: {width: "auto"},
       },
       ".slick-arrow.slick-prev, .slick-arrow.slick-next": {
         position: "absolute",
@@ -314,12 +315,14 @@ export const styles = {
         right: 0,
       },
       ".slick-list": {
-        width: "calc(100% / 1.4)",
+        maxWidth: "890px",
         margin: "0 auto",
       },
       ".slick-slide div": {
         margin: "0 auto",
         img: {
+          aspectRatio: "16/9",
+          maxWidth: "890px",
           maxHeight: "500px",
         },
       },
@@ -340,23 +343,22 @@ export const styles = {
         top: "4px",
       },
       ".slick-slide > div": {
-        height: "608px",
+        margin: "0 40px",
       },
       img: {
-        width: "auto !important",
+        aspectRatio: "1/1",
+        maxWidth: "600px",
         maxHeight: "600px",
         borderRadius: "20px",
-        boxShadow: "0px 3px 3px 0 rgba(0,0,0,0.5)",
       },
       ".slick-list": {
-        width: "calc(100% / 1.4)",
+        width: "calc(100% / 3)",
         margin: "0 auto",
       },
       ".slick-arrow.slick-prev, .slick-arrow.slick-next": {
         position: "absolute",
         top: "45%",
         zIndex: "100",
-
         svg: {
           color: "#333",
           top: "2px",
