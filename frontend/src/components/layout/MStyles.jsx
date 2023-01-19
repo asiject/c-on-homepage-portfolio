@@ -261,14 +261,13 @@ export const MStyles = {
       border: 0,
       overflow: "hidden",
       position: "relative",
-      boxShadow: "0px 2px 2px 0 rgba(0,0,0,0.3)",
       " > div > div": {
         display: "flex",
         position: "relative",
         top: "4px",
       },
       img: {
-        width: "auto !important",
+        // width: "auto !important",
         maxHeight: "250px",
       },
       ".slick-current": {
@@ -318,7 +317,6 @@ export const MStyles = {
       img: {
         maxHeight: "250px",
         borderRadius: "20px",
-        boxShadow: "0px 3px 3px 0 rgba(0,0,0,0.5)",
       },
       ".slick-arrow.slick-prev, .slick-arrow.slick-next": {
         position: "absolute",
@@ -388,6 +386,8 @@ export const MStyles = {
   },
   sponsorList: {
     display: "flex",
+    flexDirection: "column",
+    gap: "10px",
     justifyContent: "center",
     alignItems: "center",
   },
