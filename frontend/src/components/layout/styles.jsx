@@ -422,6 +422,7 @@ export const styles = {
   sponsorList: {
     display: "flex",
     justifyContent: "center",
+    alignItems: "center",
   },
 
   //bottom
