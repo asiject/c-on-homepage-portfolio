@@ -205,12 +205,9 @@ export default function MHome() {
         <Box sx={MStyles.sponsorBox}>
           <Box sx={MStyles.sponsorTitle}>{formatMessage({id: "home.donation"})}</Box>
           <Box sx={MStyles.sponsorList}>
-            <Box>
-              <img src="/public/img/atomy.webp" alt="atomy" />
-            </Box>
-            <Box>
-              <img src="/public/img/jesus-film.webp" alt="Jesus File Project" />
-            </Box>
+            <img src="/public/img/ccc_logo.webp" alt="CCC" />
+            <img src="/public/img/jesus-film.webp" alt="Jesus File Project" />
+            <img src="/public/img/atomy.webp" alt="atomy" />
           </Box>
         </Box>
       </Box>
