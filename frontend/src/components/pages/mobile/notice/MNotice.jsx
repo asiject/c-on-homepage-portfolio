@@ -50,7 +50,7 @@ export default function MNotice() {
           category: notice.category == "service" ? "서비스" : notice.category == "check" ? "점검 안내" : "공지 사항",
           title: unescape(notice.title),
           content: unescape(notice.content),
-          create_date: ymd(notice.create_date),
+          createdate: ymd(notice.createdate),
         })),
       );
       if (id === undefined) {
@@ -60,7 +60,7 @@ export default function MNotice() {
           writer: noticeList[0].writer,
           title: unescape(noticeList[0].title),
           content: unescape(noticeList[0].content),
-          create_date: ymd(noticeList[0].create_date),
+          createdate: ymd(noticeList[0].createdate),
         });
       } else {
         const notice = noticeList.filter(notice => notice.noticeid == id)[0];
@@ -70,7 +70,7 @@ export default function MNotice() {
           writer: notice.writer,
           title: unescape(notice.title),
           content: unescape(notice.content),
-          create_date: ymd(notice.create_date),
+          createdate: ymd(notice.createdate),
         });
       }
       window.scrollTo(0, 0);
@@ -103,7 +103,7 @@ export default function MNotice() {
               <span>
                 {formatMessage({id: "notice.writer"})} : {article && article.writer}
               </span>{" "}
-              {formatMessage({id: "notice.written.date"})} : {article && article.create_date}
+              {formatMessage({id: "notice.written.date"})} : {article && article.createdate}
             </Box>
             <Box sx={MNoticeStyles.noticeContent}>{article && <div dangerouslySetInnerHTML={{__html: unescape(article.content)}}></div>}</Box>
           </Box>
@@ -118,7 +118,7 @@ export default function MNotice() {
                   <Box sx={MNoticeStyles.listItem}>
                     <Box>[{notice.category}]</Box>
                     <Box>{notice.title}</Box>
-                    <Box className="date">{notice.create_date}</Box>
+                    <Box className="date">{notice.createdate}</Box>
                   </Box>
                 </Box>
               );

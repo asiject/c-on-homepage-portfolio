@@ -48,7 +48,7 @@ export default function Notice() {
           writer: notice.writer,
           title: unescape(notice.title),
           content: unescape(notice.content),
-          create_date: ymd(notice.create_date),
+          createdate: ymd(notice.createdate),
         })),
       );
       if (id === undefined) {
@@ -58,7 +58,7 @@ export default function Notice() {
           writer: noticeList[0].writer,
           title: unescape(noticeList[0].title),
           content: unescape(noticeList[0].content),
-          create_date: ymd(noticeList[0].create_date),
+          createdate: ymd(noticeList[0].createdate),
         });
       } else {
         const notice = noticeList.filter(notice => notice.noticeid == id)[0];
@@ -68,7 +68,7 @@ export default function Notice() {
           writer: notice.writer,
           title: unescape(notice.title),
           content: unescape(notice.content),
-          create_date: ymd(notice.create_date),
+          createdate: ymd(notice.createdate),
         });
       }
       window.scrollTo(0, 0);
@@ -104,7 +104,7 @@ export default function Notice() {
               <span>
                 {formatMessage({id: "notice.writer"})} : {article && article.writer}
               </span>
-              {formatMessage({id: "notice.written.date"})} : {article && article.create_date}
+              {formatMessage({id: "notice.written.date"})} : {article && article.createdate}
             </Box>
             <Box sx={noticeStyles.noticeContent}>{article && <div dangerouslySetInnerHTML={{__html: unescape(article.content)}}></div>}</Box>
           </Box>
@@ -126,7 +126,7 @@ export default function Notice() {
                     {notice.title}
                   </Box>
                   <Box sx={noticeStyles.listDate} className="date">
-                    {notice.create_date}
+                    {notice.createdate}
                   </Box>
                 </Box>
               );
