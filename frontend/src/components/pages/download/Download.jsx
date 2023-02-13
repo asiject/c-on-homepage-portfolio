@@ -27,7 +27,7 @@ export default function Download() {
                 <Box>E</Box>
               </Box>
               <Box component="li" className="between">
-                <Box component="img" src="/public/img/qr_play_store.webp" alt="Apple App Store QR Image" />
+                <Box component="img" src="/public/img/qr_app_store.webp" alt="Apple App Store QR Image" />
               </Box>
             </Box>
           </Box>
