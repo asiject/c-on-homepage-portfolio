@@ -1,13 +1,13 @@
 import React from "react";
-import {useNavigate} from "react-router-dom";
 import {useIntl} from "react-intl";
-
-import {Box, Button, Typography} from "@mui/material";
-
+import {Box, Button} from "@mui/material";
 import {MStyles} from "../../../layout/MStyles";
 
 export default function MDownload() {
   const {formatMessage} = useIntl();
+  const handleNavigate = link => {
+    window.open(link);
+  };
   return (
     <Box sx={MStyles.container}>
       <Box sx={MStyles.downloadBox}>
@@ -28,7 +28,10 @@ export default function MDownload() {
           </Box>
           {/* APP STORE */}
           <Box component="li" className="between">
-            <Button color="main" variant="contained" onClick={() => {}}>
+            <Button
+              color="main"
+              variant="contained"
+              onClick={() => handleNavigate("https://apps.apple.com/kr/app/%EB%94%B0%EB%9C%BB%ED%95%9C-%EC%84%B8%EA%B3%84-c-on/id1601067422")}>
               {formatMessage({id: "home.download"})}
             </Button>
           </Box>
@@ -50,7 +53,7 @@ export default function MDownload() {
             <Box>E</Box>
           </Box>
           <Box component="li">
-            <Button color="main" variant="contained" onClick={() => {}}>
+            <Button color="main" variant="contained" onClick={() => handleNavigate("https://play.google.com/store/apps/details?id=org.kccc.zion")}>
               {formatMessage({id: "home.download"})}
             </Button>
           </Box>
