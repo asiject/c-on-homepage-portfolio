@@ -7,7 +7,7 @@ export const titleState = atom({
 });
 export const localeState = atom({
   key: "localeState",
-  default: SecureStorage.getItem("locale") || "ko",
+  default: SecureStorage.getItem("locale") || "en",
 });
 export const userState = atom({
   key: "userState",
