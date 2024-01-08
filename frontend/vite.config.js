@@ -52,10 +52,10 @@ export default defineConfig(({command, mode}) => {
       rollupOptions: {
         output: {
           dir: "./public/dist",
-          sourcemap: true,
+          sourcemap: false,
         },
       },
-      sourcemap: true,
+      sourcemap: false,
     },
   };
 });
