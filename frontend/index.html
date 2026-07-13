@@ -13,31 +13,42 @@
     <meta name="theme-color" content="#73D6A4" />
     <title>C-ON | 기독교 메타버스</title>
     <style>
-      /* CKEditor (Admin) z-index 보정 */
+      /* 프로덕션(c-on.link)과 동일한 기본 타이포·리셋 */
+      @import url("https://cdn.jsdelivr.net/gh/webfontworld/naver/NanumSquareRound@1.0.0/NanumSquareRound.css");
+
+      html {
+        overflow-y: scroll !important;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0 !important;
+        font-family: "NanumSquareRound", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      }
+      ul {
+        margin-block-start: 0;
+        margin-block-end: 0;
+        padding-inline-start: 0;
+      }
+      li {
+        list-style: none;
+      }
+      #root {
+        overflow: hidden;
+      }
       .ck-balloon-panel,
       .ck-input-text {
         z-index: 2000 !important;
       }
+      ::-webkit-scrollbar {
+        -webkit-appearance: none;
+        width: 10px;
+      }
+      ::-webkit-scrollbar-thumb {
+        border-radius: 5px;
+        box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+      }
     </style>
-    <!-- 폰트: preconnect + 비동기 로드 (render-blocking @import 제거) -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://cdn.jsdelivr.net/gh/webfontworld/naver/NanumSquareRound@1.0.0/NanumSquareRound.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/webfontworld/naver/NanumSquareRound@1.0.0/NanumSquareRound.css"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/webfontworld/naver/NanumSquareRound@1.0.0/NanumSquareRound.css"
-      />
-    </noscript>
   </head>
   <body>
     <div id="root"></div>

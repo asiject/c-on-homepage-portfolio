@@ -98,7 +98,9 @@ const Home = () => {
         {/* 히어로 섹션 */}
         <Box sx={homeStyles.homeOpening}>
           <Box sx={homeStyles.homeContent}>
-            <Box component="img" src="/img/home-logo.webp" alt="C-ON logo" sx={{ maxWidth: "100%" }} />
+            <Box sx={homeStyles.homeLogo}>
+              <Box component="img" src="/img/home-logo.webp" alt="C-ON logo" />
+            </Box>
             <Box sx={homeStyles.homeTitle}>{formatMessage({ id: "home.catchphrase" })}</Box>
             <Box sx={homeStyles.homeDownloadButton}>
               <Button

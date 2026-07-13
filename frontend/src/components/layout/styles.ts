@@ -103,22 +103,37 @@ export const layoutStyles = {
 export const homeStyles = {
   homeOpening: {
     width: "100%",
+    // 모바일: 뷰포트 높이 고정 / 데스크톱: 콘텐츠 높이에 맞춤 (프로덕션과 동일)
+    height: { xs: "100vh", md: "auto" },
     background: {
       xs: "url('/img/top_background_m.webp') no-repeat top center",
       md: "url('/img/top_background.webp') no-repeat top center",
     },
     backgroundSize: { xs: "100% 100%", md: "cover" },
-    minHeight: { xs: "100vh", md: "auto" },
   } satisfies ResponsiveSx,
 
   homeContent: {
     width: { xs: "75%", md: "100%" },
-    py: { xs: "160px", md: "100px" },
+    // 모바일은 상단만 패딩 (하단 패딩으로 버튼이 밀리지 않게)
     pt: { xs: "160px", md: "100px" },
+    pb: { xs: 0, md: "100px" },
     mx: "auto",
-    display: "flex",
+    display: { xs: "block", md: "flex" },
     flexDirection: "column",
+    alignItems: "center",
     textAlign: "center",
+    "& > div": { textAlign: "center" },
+  } satisfies ResponsiveSx,
+
+  homeLogo: {
+    width: "100%",
+    mx: "auto",
+    "& img": {
+      width: { xs: "100%", md: "auto" },
+      height: "auto",
+      maxWidth: "100%",
+      display: "inline-block",
+    },
   } satisfies ResponsiveSx,
 
   homeTitle: {
@@ -126,7 +141,7 @@ export const homeStyles = {
     fontFamily: "NanumSquareRound",
     fontSize: { xs: "18px", md: "22px" },
     fontWeight: { xs: 500, md: 300 },
-    my: { xs: "10px", md: "40px" },
+    mt: { xs: "10px", md: "40px" },
     mb: { xs: "110px", md: "20px" },
   } satisfies ResponsiveSx,
 
@@ -134,13 +149,15 @@ export const homeStyles = {
     "& button": {
       fontSize: "18px",
       fontFamily: "NanumSquareRound",
-      fontWeight: 500,
+      fontWeight: { xs: 700, md: 500 },
       px: "36px",
-      py: { xs: "10px", md: "8px" },
+      pt: { xs: "10px", md: "8px" },
+      pb: { xs: "6px", md: "8px" },
       borderRadius: "18px !important",
       color: { md: "#333" },
       bgcolor: { md: "#FFF" },
       boxShadow: "none",
+      textTransform: "none",
       "&:hover": { color: "#FFF", bgcolor: "#73D6A4", boxShadow: "none" },
     },
   } satisfies ResponsiveSx,
@@ -165,6 +182,7 @@ export const homeStyles = {
     width: "100%",
     pt: { xs: "25vh", md: "calc(25vh - 60px)" },
     textAlign: "center",
+    mx: "auto",
     bgcolor: "#FFF",
   } satisfies ResponsiveSx,
 
@@ -176,14 +194,15 @@ export const homeStyles = {
   } satisfies ResponsiveSx,
 
   contentTitle: {
-    width: "fit-content",
+    width: { xs: "25%", md: "fit-content" },
     maxWidth: "90%",
     mx: "auto",
     mb: { xs: "40px", md: "30px" },
     bgcolor: "#73D6A4",
     color: "#fff",
     px: { xs: "19px", md: "36px" },
-    py: { xs: "16px", md: "18px" },
+    pt: { xs: "16px", md: "18px" },
+    pb: { xs: "16px", md: "14px" },
     fontSize: { xs: "20px", md: "19px" },
     fontWeight: { xs: 500, md: 800 },
     borderRadius: { xs: "24px", md: "18px" },
@@ -193,11 +212,11 @@ export const homeStyles = {
   contentDescription: {
     fontSize: { xs: "20px", md: "32px" },
     lineHeight: { xs: "1.5em", md: 1.2 },
-    fontWeight: 300,
+    fontWeight: { xs: 400, md: 300 },
     mb: { xs: "40px", md: "60px" },
     fontFamily: "NanumSquareRound",
     color: "#5A687B",
-    "& span": { color: "#33B071", fontWeight: "bold" },
+    "& span": { color: "#33B071", fontWeight: { xs: 500, md: 700 } },
     "& > div": { mb: "10px" },
   } satisfies ResponsiveSx,
 
