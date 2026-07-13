@@ -13,11 +13,9 @@ frontend-admin/build/public/dist/app.js
 frontend-admin/dist/assets/*
 server/package-lock.json
 server.ts/package-lock.json
-*.lock
+frontend-admin/package-lock.json
 .DS_Store
 server/test
-frontend/package-lock.json
-frontend-admin/package-lock.json
 server.ts/public/product/
 node_modules
 logs/
@@ -27,3 +25,10 @@ server/public/dist/
 server/dist/
 front/yarn-error.log
 front/dist/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/**/*.tsbuildinfo
+
+# 포트폴리오 데모 — 영상은 repo에서 제외 (로컬 유지 가능)
+frontend/public/video/*.mp4

@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [
+    "src/admin/**/*",
+    "src/hooks/useResponsive.ts",
+    "src/vite-env.d.ts",
+    "src/types/secure-web-storage.d.ts",
+    "src/admin/theme/mui.d.ts"
+  ],
+  "exclude": []
+}
