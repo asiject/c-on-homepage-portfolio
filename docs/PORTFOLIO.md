@@ -214,7 +214,7 @@ npm run dev
 | 항목 | 상태 |
 |------|------|
 | GitHub | [`asiject/c-on-homepage-portfolio`](https://github.com/asiject/c-on-homepage-portfolio) · 브랜치 `c-on-homepage-portfolio` |
-| Live Demo | Vercel (`VITE_USE_MOCK=true`, OAuth 미사용, 영상 mp4 제외) |
+| Live Demo | https://c-on-homepage-portfolio.vercel.app (`VITE_USE_MOCK=true`, OAuth 미사용, 영상 mp4 제외) |
 | 정적 에셋 | `frontend/public/img/` — [`ASSETS.md`](../frontend/public/ASSETS.md) |
 | 품질 문서 | [`QUALITY.md`](./QUALITY.md) |
 

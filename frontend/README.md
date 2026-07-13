@@ -141,7 +141,8 @@ Preview URL: `PLAYWRIGHT_BASE_URL=https://... npm run test:e2e`
 |------|-----|
 | Repo | [asiject/c-on-homepage-portfolio](https://github.com/asiject/c-on-homepage-portfolio) |
 | Branch | `c-on-homepage-portfolio` |
-| Root Directory | `frontend` |
+| Live | https://c-on-homepage-portfolio.vercel.app |
+| Root | monorepo `vercel.json` → frontend 빌드 |
 | Build / Output | `npm run build` → `dist` |
 | `VITE_USE_MOCK` | `true` |
 | `VITE_STORAGE_KEY` | Vercel env에만 설정 (커밋 금지) |

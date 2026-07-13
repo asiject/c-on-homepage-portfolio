@@ -27,14 +27,15 @@ npm run dev            # http://localhost:3010
 
 ## Vercel Deploy (포트폴리오 데모)
 
+- **Live:** https://c-on-homepage-portfolio.vercel.app
 - GitHub: [`asiject/c-on-homepage-portfolio`](https://github.com/asiject/c-on-homepage-portfolio)
 - Branch: `c-on-homepage-portfolio`
-- Root Directory: `frontend`
-- Env: `VITE_USE_MOCK=true`, `VITE_STORAGE_KEY` (데모용)
-- OAuth: 미사용 (Admin은 **데모 로그인**)
-- 영상 mp4는 repo에서 제외
+- Root: monorepo `vercel.json` → `frontend` 빌드
+- Env: `VITE_USE_MOCK=true`, `VITE_STORAGE_KEY` (Vercel only)
+- OAuth: 미사용 (Admin **데모 로그인**)
+- 영상 mp4: repo/배포 제외
 
-자세한 절차: [`frontend/README.md`](./frontend/README.md)
+자세한 내용: [`frontend/README.md`](./frontend/README.md)
 
 ## Docs
 
