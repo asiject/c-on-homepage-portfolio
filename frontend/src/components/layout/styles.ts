@@ -87,7 +87,8 @@ export const layoutStyles = {
     color: "#1A1A1A",
     fontSize: { xs: "14px", md: "12px" },
     lineHeight: { xs: "30px", md: "20px" },
-    mx: { xs: "auto", md: "0 80px 0 60px" },
+    // 모바일: 가운데 / 데스크톱: 프로덕션과 동일 margin
+    margin: { xs: "0 auto", md: "0px 80px 0px 60px" },
   } satisfies ResponsiveSx,
 
   serviceGuideLink: {

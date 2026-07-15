@@ -28,7 +28,7 @@ interface HomeSectionProps {
 }
 
 const HomeSection = ({ variant, titleId, descriptionIds, children }: HomeSectionProps) => {
-  const { formatMessage } = useIntl()
+  const { formatMessage, messages } = useIntl()
 
   const boxSx = {
     odd: homeStyles.contentBoxOdd,
@@ -37,22 +37,32 @@ const HomeSection = ({ variant, titleId, descriptionIds, children }: HomeSection
     square: homeStyles.contentBoxSquare,
   }[variant]
 
+  // description2+3을 한 줄(하이라이트)로 합치는 섹션만 처리 (캐릭터/광장)
+  // 사랑방·영화관 등 description3이 없으면 missing key 노출을 막음
+  const description3Id = `${titleId}.description3`
+  const shouldCombineDescription2And3 =
+    Boolean(messages[description3Id]) && !descriptionIds.includes(description3Id)
+
   return (
     <Box sx={boxSx}>
       <Box sx={homeStyles.contentTitle}>{formatMessage({ id: titleId })}</Box>
       <Box sx={homeStyles.contentDescription}>
-        {descriptionIds.map(id => (
-          <Box key={id}>
-            {id.includes("description2") ? (
-              <>
-                <Box component="span">{formatMessage({ id: `${titleId}.description2` })}</Box>
-                {formatMessage({ id: `${titleId}.description3` })}
-              </>
-            ) : (
-              formatMessage({ id })
-            )}
-          </Box>
-        ))}
+        {descriptionIds.map(id => {
+          const isCombinedDescription2 = id.endsWith(".description2") && shouldCombineDescription2And3
+
+          return (
+            <Box key={id}>
+              {isCombinedDescription2 ? (
+                <>
+                  <Box component="span">{formatMessage({ id: `${titleId}.description2` })}</Box>
+                  {formatMessage({ id: description3Id })}
+                </>
+              ) : (
+                formatMessage({ id })
+              )}
+            </Box>
+          )
+        })}
       </Box>
       {children}
     </Box>
