@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo } from "react"
+import { lazy, Suspense, useMemo, type ReactNode } from "react"
 import { useNavigate } from "react-router-dom"
 import { useIntl } from "react-intl"
 import Slider from "react-slick"
@@ -20,15 +20,22 @@ const SPONSORS = [
   { src: "atomy.webp", alt: "Atomy" },
 ]
 
+type SectionVariant = "odd" | "even" | "character" | "square"
+
 interface HomeSectionProps {
-  variant: "odd" | "even" | "character" | "square"
+  variant: SectionVariant
   titleId: string
-  descriptionIds: string[]
-  children: React.ReactNode
+  description: ReactNode
+  children: ReactNode
 }
 
-const HomeSection = ({ variant, titleId, descriptionIds, children }: HomeSectionProps) => {
-  const { formatMessage, messages } = useIntl()
+/** 강조 문구 — contentDescription span 스타일(초록·bold) 적용 */
+const Highlight = ({ children }: { children: ReactNode }) => (
+  <Box component="span">{children}</Box>
+)
+
+const HomeSection = ({ variant, titleId, description, children }: HomeSectionProps) => {
+  const { formatMessage } = useIntl()
 
   const boxSx = {
     odd: homeStyles.contentBoxOdd,
@@ -37,33 +44,10 @@ const HomeSection = ({ variant, titleId, descriptionIds, children }: HomeSection
     square: homeStyles.contentBoxSquare,
   }[variant]
 
-  // description2+3을 한 줄(하이라이트)로 합치는 섹션만 처리 (캐릭터/광장)
-  // 사랑방·영화관 등 description3이 없으면 missing key 노출을 막음
-  const description3Id = `${titleId}.description3`
-  const shouldCombineDescription2And3 =
-    Boolean(messages[description3Id]) && !descriptionIds.includes(description3Id)
-
   return (
     <Box sx={boxSx}>
       <Box sx={homeStyles.contentTitle}>{formatMessage({ id: titleId })}</Box>
-      <Box sx={homeStyles.contentDescription}>
-        {descriptionIds.map(id => {
-          const isCombinedDescription2 = id.endsWith(".description2") && shouldCombineDescription2And3
-
-          return (
-            <Box key={id}>
-              {isCombinedDescription2 ? (
-                <>
-                  <Box component="span">{formatMessage({ id: `${titleId}.description2` })}</Box>
-                  {formatMessage({ id: description3Id })}
-                </>
-              ) : (
-                formatMessage({ id })
-              )}
-            </Box>
-          )
-        })}
-      </Box>
+      <Box sx={homeStyles.contentDescription}>{description}</Box>
       {children}
     </Box>
   )
@@ -124,15 +108,39 @@ const Home = () => {
           </Box>
         </Box>
 
-        {/* 캐릭터 */}
-        <HomeSection variant="character" titleId="home.character" descriptionIds={["home.character.description1", "home.character.description2"]}>
+        {/* 캐릭터 — 1줄 일반 / 2줄: description2 강조 + description3 */}
+        <HomeSection
+          variant="character"
+          titleId="home.character"
+          description={
+            <>
+              <Box>{formatMessage({ id: "home.character.description1" })}</Box>
+              <Box>
+                <Highlight>{formatMessage({ id: "home.character.description2" })}</Highlight>
+                {formatMessage({ id: "home.character.description3" })}
+              </Box>
+            </>
+          }
+        >
           <Box sx={homeStyles.contentSingleCharacter}>
             <Box component="img" src="/img/character.webp" alt="c-on signature character" />
           </Box>
         </HomeSection>
 
-        {/* 광장 */}
-        <HomeSection variant="square" titleId="home.square" descriptionIds={["home.square.description1", "home.square.description2"]}>
+        {/* 광장 — 1줄: description1 강조 + description2 / 2줄 description3 */}
+        <HomeSection
+          variant="square"
+          titleId="home.square"
+          description={
+            <>
+              <Box>
+                <Highlight>{formatMessage({ id: "home.square.description1" })}</Highlight>
+                {formatMessage({ id: "home.square.description2" })}
+              </Box>
+              <Box>{formatMessage({ id: "home.square.description3" })}</Box>
+            </>
+          }
+        >
           <Box sx={homeStyles.squareContentBallBox}>
             {SQUARE_CIRCLES.map(circle => (
               <Box key={circle} className={circle}>
@@ -147,8 +155,20 @@ const Home = () => {
           </Box>
         </HomeSection>
 
-        {/* 공동체 */}
-        <HomeSection variant="odd" titleId="home.community" descriptionIds={["home.community.description1", "home.community.description2", "home.community.description3"]}>
+        {/* 공동체 — description1 강조(+쉼표) / 2·3줄 일반 */}
+        <HomeSection
+          variant="odd"
+          titleId="home.community"
+          description={
+            <>
+              <Box>
+                <Highlight>{formatMessage({ id: "home.community.description1" })}</Highlight>,
+              </Box>
+              <Box>{formatMessage({ id: "home.community.description2" })}</Box>
+              <Box>{formatMessage({ id: "home.community.description3" })}</Box>
+            </>
+          }
+        >
           <Box sx={{ ...homeStyles.contentSingle, ...homeStyles.communitySlider }}>
             <Slider {...communitySliderSetting}>
               {COMMUNITY_IMAGES.map(img => (
@@ -160,8 +180,19 @@ const Home = () => {
           </Box>
         </HomeSection>
 
-        {/* 파티플레이 */}
-        <HomeSection variant="even" titleId="home.partyplay" descriptionIds={["home.partyplay.description1", "home.partyplay.description2"]}>
+        {/* 파티플레이 — description1 전체 강조 / description2 일반 */}
+        <HomeSection
+          variant="even"
+          titleId="home.partyplay"
+          description={
+            <>
+              <Box>
+                <Highlight>{formatMessage({ id: "home.partyplay.description1" })}</Highlight>
+              </Box>
+              <Box>{formatMessage({ id: "home.partyplay.description2" })}</Box>
+            </>
+          }
+        >
           <Box sx={{ ...homeStyles.contentSingle, ...homeStyles.playerBox }}>
             <Suspense fallback={<Loader />}>
               <ReactPlayer url="/video/partyplay.mp4" controls width="100%" height="100%" />
@@ -169,8 +200,19 @@ const Home = () => {
           </Box>
         </HomeSection>
 
-        {/* 사랑방 */}
-        <HomeSection variant="odd" titleId="home.sarangbang" descriptionIds={["home.sarangbang.description1", "home.sarangbang.description2"]}>
+        {/* 사랑방 — description1 일반 / description2 전체 강조 */}
+        <HomeSection
+          variant="odd"
+          titleId="home.sarangbang"
+          description={
+            <>
+              <Box>{formatMessage({ id: "home.sarangbang.description1" })}</Box>
+              <Box>
+                <Highlight>{formatMessage({ id: "home.sarangbang.description2" })}</Highlight>
+              </Box>
+            </>
+          }
+        >
           <Box sx={{ ...homeStyles.contentSingle, ...homeStyles.sarangbangSlider }}>
             <Slider {...sarangbangSliderSetting}>
               {SARANGBANG_IMAGES.map(img => (
@@ -182,8 +224,19 @@ const Home = () => {
           </Box>
         </HomeSection>
 
-        {/* 영화관 */}
-        <HomeSection variant="even" titleId="home.cinema" descriptionIds={["home.cinema.description1", "home.cinema.description2"]}>
+        {/* 영화관 — description1 일반 / description2 전체 강조 */}
+        <HomeSection
+          variant="even"
+          titleId="home.cinema"
+          description={
+            <>
+              <Box>{formatMessage({ id: "home.cinema.description1" })}</Box>
+              <Box>
+                <Highlight>{formatMessage({ id: "home.cinema.description2" })}</Highlight>
+              </Box>
+            </>
+          }
+        >
           <Box sx={{ ...homeStyles.contentSingle, ...homeStyles.playerBox }}>
             <Suspense fallback={<Loader />}>
               <ReactPlayer url="/video/cinema.mp4" controls width="100%" height="100%" />
