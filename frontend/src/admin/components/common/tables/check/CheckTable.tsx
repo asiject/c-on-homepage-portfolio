@@ -25,6 +25,39 @@ interface TablePaginationActionsProps {
   onPageChange: (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number) => void
 }
 
+const rowStyles = (isDisabled: boolean) => ({
+  selected: {
+    backgroundColor: isDisabled ? "#ccc!important" : "#FFFFFF",
+    "&.Mui-selected, &.Mui-selected:hover": {
+      backgroundColor: "secondary.main",
+    },
+  },
+})
+
+const isRowSelected = (selected: (string | number)[] | undefined, name: string | number) =>
+  selected != null && selected.indexOf(name) !== -1
+
+const makeDetails = (row: CheckTableRow) => {
+  const tags: React.ReactNode[] = []
+  for (const key in row) {
+    if (key === "id") continue
+    if (key === "thumbnail") {
+      tags.push(
+        <TableCell key={key} align="center" sx={{ padding: "10px 0", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Box component="img" src={row[key] as string} width="80px" height="80px" />
+        </TableCell>,
+      )
+    } else {
+      tags.push(
+        <TableCell key={key} align="center">
+          {row[key] as React.ReactNode}
+        </TableCell>,
+      )
+    }
+  }
+  return tags
+}
+
 export default function CheckTable({
   title,
   selected,
@@ -68,38 +101,6 @@ export default function CheckTable({
     setSelected(newSelected)
   }
 
-  const rowStyles = (isDisabled: boolean) => ({
-    selected: {
-      backgroundColor: isDisabled ? "#ccc!important" : "#FFFFFF",
-      "&.Mui-selected, &.Mui-selected:hover": {
-        backgroundColor: "secondary.main",
-      },
-    },
-  })
-
-  const isRowSelected = (name: string | number) => selected?.indexOf(name) !== -1
-
-  const makeDetails = (row: CheckTableRow) => {
-    const tags: React.ReactNode[] = []
-    for (const key in row) {
-      if (key === "id") continue
-      if (key === "thumbnail") {
-        tags.push(
-          <TableCell key={key} align="center" sx={{ padding: "10px 0", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <Box component="img" src={row[key] as string} width="80px" height="80px" />
-          </TableCell>,
-        )
-      } else {
-        tags.push(
-          <TableCell key={key} align="center">
-            {row[key] as React.ReactNode}
-          </TableCell>,
-        )
-      }
-    }
-    return tags
-  }
-
   const handleChangePage = (_event: React.MouseEvent<HTMLButtonElement> | null, newPage: number) => {
     setPage(newPage)
   }
@@ -132,7 +133,7 @@ export default function CheckTable({
             />
             <TableBody>
               {visibleRows?.map((row, index) => {
-                const isItemSelected = isRowSelected(row.id)
+                const isItemSelected = isRowSelected(selected, row.id)
                 const labelId = `enhanced-table-checkbox-${index}`
                 const isDisabled = (row?.useyn ?? "Y") === "N"
                 return (

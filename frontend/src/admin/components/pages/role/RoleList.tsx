@@ -1,14 +1,14 @@
-import { useState, useEffect, useMemo } from "react"
+import { useState, useMemo } from "react"
 import { useNavigate, useParams } from "react-router"
 import { useIntl } from "react-intl"
 import { useSnackbar } from "notistack"
 import axios from "axios"
 import DeleteIcon from "@mui/icons-material/Delete"
 import AddIcon from "@mui/icons-material/Add"
-import { useIsMobile } from "@/hooks/useResponsive"
-import type { MobileListItem, TableHeadCell, ToolbarAction } from "@/admin/types"
-import { adminApi } from "@/admin/api/resources"
-import { useInvalidateAdminQueries, useRoleListQuery } from "@/admin/hooks/useAdminQueries"
+import { useIsMobile } from "../../../../hooks/useResponsive"
+import type { MobileListItem, TableHeadCell, ToolbarAction } from "../../../types"
+import { adminApi } from "../../../api/resources"
+import { useInvalidateAdminQueries, useRoleListQuery } from "../../../hooks/useAdminQueries"
 
 import AddRoleDiv from "./div/AddRoleDiv"
 import ConfirmDialog from "../../common/dialog/Confirm"
@@ -19,17 +19,15 @@ import { execute } from "../../../utils/Executor"
 interface RoleRow extends MobileListItem {
   roleid: string
   rolename?: string
-  name?: string
 }
 
 interface RoleApiItem {
   roleid: string
-  name?: string
+  rolename?: string
 }
 
 export default function RoleList() {
   const isMobile = useIsMobile()
-  const [target, setTarget] = useState<string | number | null>(null)
   const [mobileSelected, setMobileSelected] = useState<MobileListItem | null>(null)
   const [open, setOpen] = useState(false)
   const [delAlert, setDelAlert] = useState(false)
@@ -38,23 +36,20 @@ export default function RoleList() {
   const [salert, setSAlert] = useState(false)
   const navigate = useNavigate()
   const { id } = useParams()
+  // URL을 선택 상태의 SSOT로 사용
+  const target = id ?? null
   const { data: roles = [] } = useRoleListQuery()
   const { invalidateRoles } = useInvalidateAdminQueries()
   const { formatMessage } = useIntl()
   const { enqueueSnackbar } = useSnackbar()
-
-  useEffect(() => {
-    setTarget(id ?? null)
-  }, [id])
 
   const list: RoleRow[] = useMemo(
     () =>
       (roles as RoleApiItem[]).map(role => ({
         id: role.roleid,
         roleid: role.roleid,
-        rolename: role.name,
-        name: role.name,
-        primary: role.name,
+        rolename: role.rolename,
+        primary: role.rolename,
         secondary: role.roleid,
       })),
     [roles],
@@ -67,7 +62,6 @@ export default function RoleList() {
     await execute(async () => {
       await axios.delete(`/api/v1/admin/role/${deleteId}`)
       await invalidateRoles()
-      setTarget(null)
       setMobileSelected(null)
       enqueueSnackbar(formatMessage({ id: "role.delete.snackbar" }), {
         variant: "warning",
@@ -78,7 +72,7 @@ export default function RoleList() {
     }, enqueueSnackbar)
   }
 
-  const handleAdd = async (datas: { roleid: string; name: string }) => {
+  const handleAdd = async (datas: { roleid: string; rolename: string }) => {
     await execute(async () => {
       await axios.post("/api/v1/admin/role", datas)
       await invalidateRoles()
@@ -88,7 +82,6 @@ export default function RoleList() {
   }
 
   const setSelected = (selectedId: string | number | null) => {
-    setTarget(selectedId)
     if (selectedId == null) {
       navigate("/admin/role")
     } else {

@@ -1,4 +1,4 @@
-import { useEffect, useState, type Dispatch, type Ref, type SetStateAction } from "react"
+import { useEffect, useRef, useState, type Dispatch, type Ref, type SetStateAction } from "react"
 import ClassicEditor from "ckeditor5-custom-build/build/ckeditor"
 import { CKEditor, type CKEditorInstance } from "@ckeditor/ckeditor5-react"
 import { Box } from "@mui/material"
@@ -25,6 +25,8 @@ interface WebEditorProps {
   setClipTempImageList: Dispatch<SetStateAction<ClipTempImage[]>>
   isFaq?: boolean
 }
+
+type EditorDocHandler = (evt: unknown, data: Record<string, unknown>) => void
 
 const editorConfiguration = {
   toolbar: [
@@ -57,29 +59,76 @@ export default function WebEditor({
   setClipTempImageList,
   isFaq = false,
 }: WebEditorProps) {
-  const [_content, _setContent] = useState<string | null>(null)
-  const [flag, setFlag] = useState(true)
-  let fileFlag = false
+  const [editor, setEditor] = useState<CKEditorInstance | null>(null)
+  const [editorHtml, setEditorHtml] = useState(content)
+  const [seeded, setSeeded] = useState(Boolean(content))
+  const fileFlagRef = useRef(false)
+
+  // prop → 초기 HTML (렌더 중 조정, ref 미사용)
+  if (content === "" && editorHtml !== "") {
+    setEditorHtml("")
+    setSeeded(false)
+  } else if (content && !seeded) {
+    setEditorHtml(content)
+    setSeeded(true)
+  }
 
   useEffect(() => {
-    if (content === "") {
-      _setContent("")
+    if (!editor) return
+
+    const doc = editor.editing.view.document
+
+    const onClipboardInput: EditorDocHandler = async (_evt, data) => {
+      const dataTransfer = data.dataTransfer as { files: File[] } | undefined
+      if (!dataTransfer || dataTransfer.files.length === 0) return
+
+      const fd = new FormData()
+      fd.append("file", dataTransfer.files[0])
+      fd.append("filetype", "IMAGE")
+      fd.append("reftype", isFaq ? "FAQ" : "ENQUIRY")
+      fileFlagRef.current = true
+
+      await addTempFiles(fd, (result: unknown[]) => {
+        const files = result as Array<{ fileid: string | number; filepath: string }>
+        if (!files[0]) return
+        setClipTempGroupList(prev => [
+          ...prev,
+          { fileid: files[0].fileid, filepath: `/${files[0].filepath}` },
+        ])
+      })
     }
-    if (content && flag) {
-      _setContent(content)
-      setFlag(false)
+
+    const onImageLoaded: EditorDocHandler = async (_evt, data) => {
+      const path = data.path as Array<{ src?: string }> | undefined
+      const originlink = path?.[0]?.src ?? ""
+      if (
+        fileFlagRef.current &&
+        originlink.indexOf("data:image") < 0 &&
+        originlink.indexOf("/public/temp/") < 0
+      ) {
+        fileFlagRef.current = false
+        setClipTempImageList(prev => [...prev, { originlink }])
+      }
     }
-  }, [content, flag])
+
+    doc.on("clipboardInput", onClipboardInput)
+    doc.on("imageLoaded", onImageLoaded)
+
+    return () => {
+      doc.off("clipboardInput", onClipboardInput)
+      doc.off("imageLoaded", onImageLoaded)
+    }
+  }, [editor, isFaq, setClipTempGroupList, setClipTempImageList])
 
   return (
     <Box sx={size === 80 ? { ".ck-content": { minHeight: 80 } } : { ".ck-content": { minHeight: "300px" } }}>
       <CKEditor
         editor={ClassicEditor}
         config={editorConfiguration}
-        data={_content}
+        data={editorHtml}
         ref={textFocus}
-        onReady={(editor: CKEditorInstance) => {
-          const fileRepo = editor.plugins.get("FileRepository")
+        onReady={(readyEditor: CKEditorInstance) => {
+          const fileRepo = readyEditor.plugins.get("FileRepository")
           fileRepo.createUploadAdapter = (loader: unknown) =>
             new FileUploadAdapter(
               loader as { file: Promise<File> },
@@ -87,42 +136,10 @@ export default function WebEditor({
               setContentFileList,
               isFaq,
             )
-
-          editor.editing.view.document.on("clipboardInput", async (_evt, data) => {
-            const dataTransfer = data.dataTransfer as { files: File[] } | undefined
-            if (!dataTransfer || dataTransfer.files.length === 0) return
-
-            const fd = new FormData()
-            fd.append("file", dataTransfer.files[0])
-            fd.append("filetype", "IMAGE")
-            fd.append("reftype", isFaq ? "FAQ" : "ENQUIRY")
-            fileFlag = true
-
-            await addTempFiles(fd, (result: unknown[]) => {
-              const files = result as Array<{ fileid: string | number; filepath: string }>
-              if (!files[0]) return
-              setClipTempGroupList(prev => [
-                ...prev,
-                { fileid: files[0].fileid, filepath: `/${files[0].filepath}` },
-              ])
-            })
-          })
-
-          editor.editing.view.document.on("imageLoaded", async (_evt, data) => {
-            const path = data.path as Array<{ src?: string }> | undefined
-            const originlink = path?.[0]?.src ?? ""
-            if (
-              fileFlag &&
-              originlink.indexOf("data:image") < 0 &&
-              originlink.indexOf("/public/temp/") < 0
-            ) {
-              fileFlag = false
-              setClipTempImageList(prev => [...prev, { originlink }])
-            }
-          })
+          setEditor(readyEditor)
         }}
-        onChange={(_event, editor) => {
-          setContent(editor.getData())
+        onChange={(_event, readyEditor) => {
+          setContent(readyEditor.getData())
         }}
       />
     </Box>

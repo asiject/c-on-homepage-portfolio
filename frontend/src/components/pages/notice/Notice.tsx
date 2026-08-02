@@ -52,15 +52,6 @@ const Notice = () => {
     return null
   }, [activeId, list, fetchedArticle])
 
-  const loadNoticeList = useCallback(async () => {
-    setLoadError(null)
-    await execute(async () => {
-      const noticeList = await fetchNotices()
-      setNoticeListCache(noticeList)
-      setList(noticeList.map(mapNoticeToListItem))
-    }, msg => setLoadError(msg))
-  }, [fetchNotices, setNoticeListCache])
-
   const loadArticleById = useCallback(async (noticeId: number) => {
     setLoadError(null)
     await execute(async () => {
@@ -71,22 +62,31 @@ const Notice = () => {
     }, msg => setLoadError(msg))
   }, [])
 
-  useEffect(() => {
-    loadNoticeList()
-  }, [loadNoticeList])
+  const loadNoticeList = useCallback(async () => {
+    setLoadError(null)
+    await execute(async () => {
+      const noticeList = await fetchNotices()
+      setNoticeListCache(noticeList)
+      const mapped = noticeList.map(mapNoticeToListItem)
+      setList(mapped)
+      // 직접 URL 진입 시 목록에 없는 id면 이어서 단건 로드
+      const urlId = id ? Number(id) : null
+      if (urlId && !mapped.some(n => n.id === urlId)) {
+        await loadArticleById(urlId)
+      }
+    }, msg => setLoadError(msg))
+  }, [fetchNotices, setNoticeListCache, id, loadArticleById])
 
-  // 목록에 없는 id로 직접 URL 접근 시에만 단건 API 호출
   useEffect(() => {
-    if (activeId === null) return
-    const existsInList = list.some(n => n.id === activeId)
-    if (!existsInList && list.length > 0) {
-      loadArticleById(activeId)
-    }
-  }, [activeId, list, loadArticleById])
+    void loadNoticeList()
+  }, [loadNoticeList])
 
   const handleNoticeClick = (noticeId: number) => {
     navigate(`/notice/${noticeId}`)
     window.scrollTo(0, 0)
+    if (!list.some(n => n.id === noticeId)) {
+      void loadArticleById(noticeId)
+    }
   }
 
   const handleSearch = () => setKeyword(searchInput)

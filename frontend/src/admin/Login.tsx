@@ -9,6 +9,7 @@ import secureStorage from "./utils/SecureStorage"
 import {userState} from "./recoils/layout"
 import GoogleLoginButton from "./components/pages/login/GoogleLoginButton"
 import DemoLoginButton from "./components/pages/login/DemoLoginButton"
+import { softSlate } from "./theme/softSlate"
 import type { AdminUser } from "@/admin/types"
 
 const isMockMode = import.meta.env.VITE_USE_MOCK === "true"
@@ -17,30 +18,31 @@ const nextpage = "/admin/dashboard"
 
 const styles = {
   root: {
-    background: "linear-gradient(-30deg, #9bd2c6, #fffbeb)",
-    height: "75vh",
-    paddingTop: "25vh",
+    background: softSlate.bg,
+    minHeight: "100vh",
     display: "flex",
     justifyContent: "center",
+    alignItems: "center",
+    fontFamily: softSlate.font,
   },
   loginForm: {
-    padding: "20px",
+    padding: "28px 24px",
     flexDirection: "column",
-    background: "#FFFFFF",
-    borderRadius: "32px",
-    boxShadow: 12,
+    background: softSlate.surface,
+    borderRadius: `${softSlate.radiusLg}px`,
+    border: `1px solid ${softSlate.border}`,
+    boxShadow: "0 8px 24px rgba(0,0,0,0.06)",
   },
   textField: {
     width: "100%",
-    marginBottom: "20px",
+    marginBottom: "16px",
     ".MuiOutlinedInput-root": {
-      borderRadius: "14px",
+      borderRadius: `${softSlate.radius}px`,
     },
   },
   loginBox: {
     width: "360px",
-    // height: "240px",
-    margin: "0 20px 100px 20px",
+    margin: "0 20px",
   },
 }
 
@@ -133,7 +135,7 @@ export function LoginDiv() {
       <Button
         variant="contained"
         color="primary"
-        sx={{width: "100%", fontSize: "18px", fontWeight: "bold", borderRadius: "14px"}}
+        sx={{width: "100%", fontSize: "16px", fontWeight: 600, borderRadius: `${softSlate.radius}px`}}
         onClick={handleSubmit(onLogin)}>
         로그인
       </Button>
@@ -144,9 +146,26 @@ export function LoginDiv() {
 function DemoLoginDiv() {
   return (
     <Box sx={styles.loginForm}>
-      <Typography variant="h6" sx={{marginBottom: "20px", textAlign: "center"}}>
-        C-ON Admin
-      </Typography>
+      <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, mb: 2.5, justifyContent: "center" }}>
+        <Box
+          sx={{
+            width: 32,
+            height: 32,
+            borderRadius: "8px",
+            backgroundColor: softSlate.ink,
+            color: softSlate.surface,
+            display: "grid",
+            placeItems: "center",
+            fontSize: 12,
+            fontWeight: 700,
+          }}
+        >
+          C
+        </Box>
+        <Typography variant="h6" sx={{ fontWeight: 700, letterSpacing: "-0.02em" }}>
+          C-ON Admin
+        </Typography>
+      </Box>
       <DemoLoginButton />
     </Box>
   )

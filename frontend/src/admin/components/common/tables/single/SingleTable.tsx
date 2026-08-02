@@ -18,6 +18,17 @@ import type { SingleTableProps, TableHeadCell } from "@/admin/types"
 
 import SingleTableToolbar from "./SingleTableToolbar"
 
+// URL params(id)는 string, mock row.id는 number일 수 있어 String으로 비교
+const idsEqual = (a: string | number | null | undefined, b: string | number) =>
+  a != null && String(a) === String(b)
+
+const rowStyles = (isDisabled: boolean) => ({
+  selected: {
+    backgroundColor: isDisabled ? "#ccc!important" : "#FFFFFF",
+    "&.Mui-selected, &.Mui-selected:hover": { backgroundColor: "secondary.main" },
+  },
+})
+
 const SingleTableHead = ({ headCells }: { headCells: TableHeadCell[] }) => (
   <TableHead>
     <TableRow>
@@ -56,17 +67,10 @@ const SingleTable = ({
 
   const handleClick = (_event: React.MouseEvent, rowId: string | number) => {
     if (!setSelected) return
-    setSelected(selected === rowId ? null : rowId)
+    setSelected(idsEqual(selected, rowId) ? null : rowId)
   }
 
-  const rowStyles = (isDisabled: boolean) => ({
-    selected: {
-      backgroundColor: isDisabled ? "#ccc!important" : "#FFFFFF",
-      "&.Mui-selected, &.Mui-selected:hover": { backgroundColor: "secondary.main" },
-    },
-  })
-
-  const isSelected = (rowId: string | number) => selected === rowId
+  const isSelected = (rowId: string | number) => idsEqual(selected, rowId)
 
   const handleChangePage = (_: unknown, newPage: number) => setPage(newPage)
 

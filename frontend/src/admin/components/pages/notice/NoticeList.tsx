@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 import { useIntl } from "react-intl"
 import { useParams, useNavigate, useLocation } from "react-router"
 import { useSnackbar } from "notistack"
@@ -43,15 +43,11 @@ export default function NoticeList() {
   const { data: notices = [], isLoading } = useNoticeListQuery()
   const { invalidateNotices } = useInvalidateAdminQueries()
   const { id } = useParams()
-  const [target, setTarget] = useState<string | number | null | undefined>(id)
+  const target = id ?? null
   const navigate = useNavigate()
   const location = useLocation()
   const { enqueueSnackbar } = useSnackbar()
   const intl = useIntl()
-
-  useEffect(() => {
-    setTarget(id ?? null)
-  }, [id])
 
   const list: NoticeRow[] = useMemo(
     () =>
@@ -68,7 +64,6 @@ export default function NoticeList() {
   )
 
   const setSelected = (selectedId: string | number | null) => {
-    setTarget(selectedId)
     if (selectedId == null) {
       navigate("/admin/notice")
     } else {

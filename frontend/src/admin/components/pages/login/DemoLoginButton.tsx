@@ -45,7 +45,7 @@ const DemoLoginButton = () => {
         variant="contained"
         color="primary"
         onClick={handleDemoLogin}
-        sx={{width: 240, borderRadius: "14px", fontWeight: "bold"}}
+        sx={{width: 240, borderRadius: "8px", fontWeight: 600}}
         aria-label="데모 로그인">
         데모 로그인
       </Button>

@@ -58,6 +58,8 @@ export default function MultiCheckSelect({
     setLabel(typeof value === "string" ? value.split(",") : value)
   }
 
+  const selectedSet = new Set(label)
+
   return (
     <>
       <FormControl
@@ -90,7 +92,7 @@ export default function MultiCheckSelect({
         >
           {campusList?.map((c: CampusItem) => (
             <MenuItem key={c.id} value={c.campusname}>
-              <Checkbox checked={label.indexOf(c.campusname) > -1} />
+              <Checkbox checked={selectedSet.has(c.campusname)} />
               <ListItemText primary={c.campusname} />
             </MenuItem>
           ))}

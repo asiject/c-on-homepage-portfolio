@@ -6,34 +6,35 @@ interface UserViewProps {
   user: AdminUser | null
 }
 
+const styles = {
+  view: {
+    "ul, li": {
+      margin: 0,
+      padding: 0,
+      listStyle: "none",
+    },
+    ".info-box": {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      marginTop: "20px",
+    },
+    ".info-box li": {
+      minWidth: "300px",
+      textAlign: "left",
+      height: "30px",
+      display: "flex",
+    },
+
+    ".info-box .header": {
+      width: "100px",
+    },
+  },
+}
+
 function UserView({user}: UserViewProps) {
   const {formatMessage} = useIntl()
 
-  const styles = {
-    view: {
-      "ul, li": {
-        margin: 0,
-        padding: 0,
-        listStyle: "none",
-      },
-      ".info-box": {
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        marginTop: "20px",
-      },
-      ".info-box li": {
-        minWidth: "300px",
-        textAlign: "left",
-        height: "30px",
-        display: "flex",
-      },
-
-      ".info-box .header": {
-        width: "100px",
-      },
-    },
-  }
   return (
     <Box sx={styles.view}>
       <ul className="info-box">

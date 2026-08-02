@@ -151,8 +151,9 @@ export default function MViewLayout({
               sx={{
                 flexGrow: 1,
                 paddingLeft: "0px",
-                fontFamily: "Cafe24Ssurround",
-                fontSize: "22px",
+                fontSize: 16,
+                fontWeight: 600,
+                letterSpacing: "-0.02em",
               }}
             >
               {menuTitle || title}

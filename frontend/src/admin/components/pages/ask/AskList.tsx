@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 import { useIntl } from "react-intl"
 import { useParams, useNavigate, useLocation } from "react-router"
 import { useSnackbar } from "notistack"
@@ -32,6 +32,8 @@ interface AskApiItem {
   createdate?: string
 }
 
+const EMPTY_OFF_TOOLTIPS: ToolbarAction[] = []
+
 export default function AskList() {
   const isMobile = useIsMobile()
   const [alert, setAlert] = useState(false)
@@ -42,15 +44,11 @@ export default function AskList() {
   const { data: asks = [], isLoading } = useAskListQuery()
   const { invalidateAsks } = useInvalidateAdminQueries()
   const { id } = useParams()
-  const [target, setTarget] = useState<string | number | null | undefined>(id)
+  const target = id ?? null
   const navigate = useNavigate()
   const location = useLocation()
   const { enqueueSnackbar } = useSnackbar()
   const intl = useIntl()
-
-  useEffect(() => {
-    setTarget(id ?? null)
-  }, [id])
 
   const list: AskRow[] = useMemo(
     () =>
@@ -67,7 +65,6 @@ export default function AskList() {
   )
 
   const setSelected = (selectedId: string | number | null) => {
-    setTarget(selectedId)
     if (selectedId == null) {
       navigate("/admin/ask")
     } else {
@@ -151,7 +148,7 @@ export default function AskList() {
     },
   ]
 
-  const offTooltips: ToolbarAction[] = []
+  const offTooltips = EMPTY_OFF_TOOLTIPS
 
   const rows = askFilter({ list, keyword })
 

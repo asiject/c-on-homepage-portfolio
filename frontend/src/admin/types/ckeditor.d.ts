@@ -28,6 +28,7 @@ declare module "@ckeditor/ckeditor5-react" {
       view: {
         document: {
           on: (event: string, callback: (evt: unknown, data: Record<string, unknown>) => void) => void
+          off: (event: string, callback: (evt: unknown, data: Record<string, unknown>) => void) => void
         }
       }
     }

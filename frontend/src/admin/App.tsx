@@ -2,7 +2,7 @@ import { useEffect } from "react"
 import { useNavigate, useLocation, Routes, Outlet, Route, Navigate } from "react-router-dom"
 import { useRecoilState } from "recoil"
 import { Box } from "@mui/system"
-import { useIsMobile } from "@/hooks/useResponsive"
+import { useIsMobile } from "../hooks/useResponsive"
 
 import Layout from "./components/layout/Layout"
 import ContentsView from "./components/layout/ContentsView"

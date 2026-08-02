@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 import { useRecoilValue } from "recoil"
 import axios from "axios"
 import { useIntl } from "react-intl"
@@ -43,16 +43,12 @@ export default function AccountList() {
   const { invalidateUsers } = useInvalidateAdminQueries()
   const loginUser = useRecoilValue(userState)
   const { id } = useParams()
-  const [target, setTarget] = useState<string | number | null | undefined>(id)
+  const target = id ?? null
   const navigate = useNavigate()
   const location = useLocation()
   const { enqueueSnackbar } = useSnackbar()
   const intl = useIntl()
   const isAdmin = loginUser?.isAdmin === "true"
-
-  useEffect(() => {
-    setTarget(id ?? null)
-  }, [id])
 
   const list: AccountRow[] = useMemo(
     () =>
@@ -70,7 +66,6 @@ export default function AccountList() {
   )
 
   const setSelected = (selectedId: string | number | null) => {
-    setTarget(selectedId)
     if (selectedId == null) {
       navigate("/admin/account")
     } else {

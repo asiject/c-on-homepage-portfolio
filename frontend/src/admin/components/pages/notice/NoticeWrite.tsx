@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react"
+import React, { useEffect, useState, useRef, useReducer } from "react"
 import axios from "axios"
 import { useSnackbar } from "notistack"
 import { useParams, useNavigate } from "react-router"
@@ -36,8 +36,6 @@ export default function NoticeWrite() {
   const navigate = useNavigate()
   const noticeid = params?.id
   const loginUser = useRecoilValue(userState)
-  const [category, setCategory] = useState("")
-  const [title, setTitle] = useState("")
   const formRef = useRef<HTMLFormElement>(null)
   const { data: noticeData } = useNoticeDetailQuery(noticeid)
   const { invalidateNotices } = useInvalidateAdminQueries()
@@ -45,7 +43,37 @@ export default function NoticeWrite() {
   const { register, handleSubmit } = useForm<NoticeFormData>()
 
   const textFocus = useRef<HTMLElement | null>(null)
-  const [content, setContent] = useState("")
+  const [draft, dispatchDraft] = useReducer(
+    (
+      state: { title: string; category: string; content: string },
+      action:
+        | { type: "load"; title: string; category: string; content: string }
+        | { type: "title"; value: string }
+        | { type: "category"; value: string }
+        | { type: "content"; value: string },
+    ) => {
+      switch (action.type) {
+        case "load":
+          return { title: action.title, category: action.category, content: action.content }
+        case "title":
+          return { ...state, title: action.value }
+        case "category":
+          return { ...state, category: action.value }
+        case "content":
+          return { ...state, content: action.value }
+        default:
+          return state
+      }
+    },
+    { title: "", category: "", content: "" },
+  )
+  const { title, category, content } = draft
+  const setTitle = (value: string) => dispatchDraft({ type: "title", value })
+  const setCategory = (value: string) => dispatchDraft({ type: "category", value })
+  const setContent = (value: React.SetStateAction<string>) => {
+    const next = typeof value === "function" ? value(draft.content) : value
+    dispatchDraft({ type: "content", value: next })
+  }
   const [contentFileList, setContentFileList] = useState<string[]>([])
   const [, setClipTempGroupList] = useState<
     Array<{ fileid: string | number; filepath: string }>
@@ -54,9 +82,12 @@ export default function NoticeWrite() {
 
   useEffect(() => {
     if (!noticeData) return
-    setTitle(unescape(String(noticeData.title ?? "")))
-    setCategory(String(noticeData.category ?? ""))
-    setContent(unescape(String(noticeData.content ?? "")))
+    dispatchDraft({
+      type: "load",
+      title: unescape(String(noticeData.title ?? "")),
+      category: String(noticeData.category ?? ""),
+      content: unescape(String(noticeData.content ?? "")),
+    })
   }, [noticeData])
 
   const handleDelete = async () => {
