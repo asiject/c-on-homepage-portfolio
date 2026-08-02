@@ -1,7 +1,8 @@
 import { useEffect } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 import queryString from "query-string"
-import { useRecoilState } from "recoil"
+import { useSetRecoilState } from "recoil"
+import { useQuery } from "@tanstack/react-query"
 import axios from "axios"
 import type { AdminUser } from "@/admin/types"
 
@@ -9,64 +10,96 @@ import secureStorage from "./utils/SecureStorage"
 import { parseJwt } from "./utils/JwtUtils"
 import { userState } from "./recoils/layout"
 
+interface AuthTokenPayload {
+  id_token: string
+  access_token: string
+  refresh_token: string
+  token_type: string
+}
+
+const parseAuthToken = (raw: string): AuthTokenPayload | null => {
+  try {
+    const data = JSON.parse(raw) as Partial<AuthTokenPayload>
+    if (!data?.id_token || !data?.refresh_token) return null
+    return {
+      id_token: data.id_token,
+      access_token: data.access_token ?? "",
+      refresh_token: data.refresh_token,
+      token_type: data.token_type ?? "Bearer",
+    }
+  } catch {
+    return null
+  }
+}
+
 export default function Check() {
   const location = useLocation()
   const navigate = useNavigate()
-  const [loginUser, setLoginUser] = useRecoilState(userState)
+  const setLoginUser = useSetRecoilState(userState)
 
   const parsed = queryString.parse(location.search)
   const token = parsed.token
+  const hasToken = typeof token === "string" && token.length > 0
+  const auth = hasToken ? parseAuthToken(token) : null
 
   useEffect(() => {
-    if (!token || Array.isArray(token)) {
+    if (!hasToken || !auth) {
       navigate("/admin")
+    }
+  }, [hasToken, auth, navigate])
+
+  const loginQuery = useQuery({
+    queryKey: ["admin", "oauth-login", auth?.id_token],
+    queryFn: async () => {
+      if (!auth) throw new Error("invalid token")
+
+      secureStorage.setItem("token", auth)
+      window.history.replaceState({}, "", location.pathname)
+
+      const payload = parseJwt(auth.id_token)
+      const email = String(payload.email ?? "")
+      const name = String(payload.name ?? "")
+
+      if (!email.includes("@kccc.org")) {
+        throw new Error("unauthorized domain")
+      }
+
+      const headers = { authorization: `Bear ${auth.id_token}` }
+      const { data } = await axios.post(
+        "/api/v1/login",
+        { email, username: name, refresh_token: auth.refresh_token },
+        { headers },
+      )
+      return data as AdminUser
+    },
+    enabled: !!auth,
+    retry: false,
+    staleTime: Infinity,
+  })
+
+  useEffect(() => {
+    if (loginQuery.isSuccess && loginQuery.data) {
+      setLoginUser(loginQuery.data)
+      secureStorage.setItem("#user", loginQuery.data)
+      navigate("/admin/dashboard")
       return
     }
-    tokenFunc(token)
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- 마운트 시 토큰 1회 처리
-  }, [token, navigate])
-
-  const tokenFunc = (tokenValue: string) => {
-    const { id_token, access_token, refresh_token, token_type } = JSON.parse(tokenValue) as {
-      id_token: string
-      access_token: string
-      refresh_token: string
-      token_type: string
-    }
-    secureStorage.setItem("token", { id_token, access_token, refresh_token, token_type })
-    // OAuth 콜백 쿼리 제거
-    window.history.replaceState({}, "", location.pathname)
-    if (id_token) {
-      setToken(id_token, refresh_token)
-    }
-  }
-
-  async function setToken(id_token: string, refresh_token: string) {
-    const payload = parseJwt(id_token)
-    const email = String(payload.email ?? "")
-    const name = String(payload.name ?? "")
-
-    if (!email.includes("@kccc.org")) {
-      alert("관리자 계정만 접근할 수 있습니다")
+    if (loginQuery.isError) {
+      if (loginQuery.error instanceof Error && loginQuery.error.message === "unauthorized domain") {
+        alert("관리자 계정만 접근할 수 있습니다")
+      }
       navigate("/admin")
-      return
     }
+  }, [
+    loginQuery.isSuccess,
+    loginQuery.isError,
+    loginQuery.data,
+    loginQuery.error,
+    navigate,
+    setLoginUser,
+  ])
 
-    const headers = { authorization: `Bear ${id_token}` }
-    const { data } = await axios.post(
-      "/api/v1/login",
-      { email, username: name, refresh_token },
-      { headers },
-    )
-
-    if (loginUser == null) {
-      setLoginUser(data as AdminUser)
-    }
-    secureStorage.setItem("#user", data)
-    navigate("/admin/dashboard")
-  }
-
-  if (!token || Array.isArray(token)) {
+  if (!hasToken) {
     return null
   }
 

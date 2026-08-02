@@ -1,5 +1,4 @@
-import { useState, useEffect, useMemo } from "react"
-import { useParams } from "react-router"
+import { useState, useMemo } from "react"
 import { useIntl } from "react-intl"
 import { useSnackbar } from "notistack"
 import axios from "axios"
@@ -41,15 +40,10 @@ export default function MenuList() {
   const [open, setOpen] = useState(false)
   const [delAlert, setDelAlert] = useState(false)
   const [page, setPage] = useState(1)
-  const { id } = useParams()
   const { data: menus = [] } = useMenuListQuery()
   const { invalidateMenus } = useInvalidateAdminQueries()
   const { formatMessage } = useIntl()
   const { enqueueSnackbar } = useSnackbar()
-
-  useEffect(() => {
-    setTarget(id ?? null)
-  }, [id])
 
   const list: MenuRow[] = useMemo(
     () =>

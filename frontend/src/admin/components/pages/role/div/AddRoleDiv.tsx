@@ -25,7 +25,7 @@ const style = {
 
 interface RoleFormData {
   roleid: string
-  name: string
+  rolename: string
 }
 
 interface AddRoleDivProps {
@@ -37,7 +37,7 @@ interface AddRoleDivProps {
 
 export default function AddRoleDiv({open, setOpen, title, handleAdd}: AddRoleDivProps) {
   const [roldid, setRoleid] = useState("")
-  const [name, setName] = useState("")
+  const [rolename, setRolename] = useState("")
   const handleClose = () => setOpen(false)
   const {
     register,
@@ -48,12 +48,12 @@ export default function AddRoleDiv({open, setOpen, title, handleAdd}: AddRoleDiv
   const onSubmit = (datas: RoleFormData) => {
     handleAdd(datas)
     setRoleid("")
-    setName("")
+    setRolename("")
   }
   const handleCloseModal = () => {
     handleClose()
     setRoleid("")
-    setName("")
+    setRolename("")
   }
   const {formatMessage} = useIntl()
   return (
@@ -99,16 +99,16 @@ export default function AddRoleDiv({open, setOpen, title, handleAdd}: AddRoleDiv
             sx={{marginBottom: "20px"}}
           />
           <TextField
-            {...register("name", {
+            {...register("rolename", {
               required: formatMessage({id: "error.require"}), // "필수입니다"
             })}
-            error={errors.name != undefined}
-            helperText={getFieldErrorMessage(errors.name?.message ?? errors.name)}
+            error={errors.rolename != undefined}
+            helperText={getFieldErrorMessage(errors.rolename?.message ?? errors.rolename)}
             label={formatMessage({id: "role.name"})} //"권한명"
             variant="outlined"
             size="small"
-            value={name}
-            onChange={e => setName(e.target.value?.trim())}
+            value={rolename}
+            onChange={e => setRolename(e.target.value?.trim())}
           />
           <div
             style={{

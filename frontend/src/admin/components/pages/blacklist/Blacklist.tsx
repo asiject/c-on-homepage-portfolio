@@ -1,5 +1,5 @@
-import { useState, useEffect, useMemo } from "react"
-import { useNavigate, useParams } from "react-router"
+import { useState, useMemo } from "react"
+import { useNavigate } from "react-router"
 import { useIntl } from "react-intl"
 import { useSnackbar } from "notistack"
 import axios from "axios"
@@ -49,15 +49,10 @@ export default function Blacklist() {
   const [salert, setSAlert] = useState(false)
   const [page, setPage] = useState(1)
   const navigate = useNavigate()
-  const { id } = useParams()
   const { data: items = [] } = useBlacklistQuery()
   const { invalidateBlacklist } = useInvalidateAdminQueries()
   const { formatMessage } = useIntl()
   const { enqueueSnackbar } = useSnackbar()
-
-  useEffect(() => {
-    setTarget(id ?? null)
-  }, [id])
 
   const list: BlacklistRow[] = useMemo(
     () =>

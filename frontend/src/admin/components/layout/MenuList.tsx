@@ -18,6 +18,7 @@ import { userState, titleState, localeState } from "../../recoils/layout"
 import { useMenuListQuery } from "@/admin/hooks/useAdminQueries"
 import secureStorage from "../../utils/SecureStorage"
 import { normalizeMenuTitleId } from "../../utils/formatMessageId"
+import { softSlate } from "@/admin/theme/softSlate"
 import type { AdminUser, Locale, MenuItem as AdminMenuItem } from "@/admin/types"
 
 interface NavMenuItem {
@@ -90,24 +91,38 @@ export default function MenuList({ open: _open, setOpen }: { open?: boolean; set
     setLocale(value as Locale)
   }
   return (
-    <List>
-      {list
-        ?.filter(item => item.useYn === "Y")
-        .map(({ menuid, title, url }) => {
-          const titleId = normalizeMenuTitleId(title)
-          const defaultLabel = titleId.split(".").pop()
-          return (
-            <AdminNavItem
-              key={menuid}
-              id={menuid}
-              title={<FormattedMessage id={titleId} defaultMessage={defaultLabel} />}
-              url={url}
-              onPageMove={onPageMove}
-            />
-          )
-        })}
+    <List sx={{ px: 0.5, pt: 1 }}>
+      <Box
+        sx={{
+          px: 2,
+          pb: 0.5,
+          pt: 0.5,
+          fontSize: 10,
+          fontWeight: 600,
+          letterSpacing: "0.1em",
+          textTransform: "uppercase",
+          color: softSlate.muted,
+          opacity: 0.85,
+        }}
+      >
+        Menu
+      </Box>
+      {list?.flatMap(({ menuid, title, url, useYn }) => {
+        if (useYn !== "Y") return []
+        const titleId = normalizeMenuTitleId(title)
+        const defaultLabel = titleId.split(".").pop()
+        return [
+          <AdminNavItem
+            key={menuid}
+            id={menuid}
+            title={<FormattedMessage id={titleId} defaultMessage={defaultLabel} />}
+            url={url}
+            onPageMove={onPageMove}
+          />,
+        ]
+      })}
 
-      <Divider />
+      <Divider sx={{ my: 1.5, mx: 1 }} />
       <Box
         sx={{
           display: "flex",
@@ -116,8 +131,18 @@ export default function MenuList({ open: _open, setOpen }: { open?: boolean; set
           cursor: "pointer",
         }}
       >
-        <FormControl sx={{ width: "100%", padding: "10px 10px 0 10px" }}>
-          <Select displayEmpty onChange={handleLocale} value={locale} sx={{ borderRadius: "14px" }}>
+        <FormControl sx={{ width: "100%", px: 1, pt: 0.5 }}>
+          <Select
+            displayEmpty
+            onChange={handleLocale}
+            value={locale}
+            size="small"
+            sx={{
+              borderRadius: `${softSlate.radius}px`,
+              backgroundColor: softSlate.surface,
+              "& .MuiOutlinedInput-notchedOutline": { borderColor: softSlate.border },
+            }}
+          >
             <MenuItem disabled>{formatMessage({ id: "language" })}</MenuItem>
             <MenuItem key="ko" value="ko">
               {formatMessage({ id: "locale.ko" })}
@@ -133,22 +158,28 @@ export default function MenuList({ open: _open, setOpen }: { open?: boolean; set
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          height: "50px",
-          margin: "10px",
+          mx: 1,
+          mt: 1,
+          mb: 1.5,
         }}
       >
         <Button
-          variant="contained"
+          variant="outlined"
           color="primary"
           onClick={onLogout}
           aria-label={formatMessage({ id: "logout" })}
           sx={{
             width: "100%",
-            borderRadius: "14px",
-            boxShadow: "none",
-            border: "1px solid #ccc",
+            borderRadius: `${softSlate.radius}px`,
+            borderColor: softSlate.border,
+            color: softSlate.ink,
+            backgroundColor: softSlate.surface,
+            "&:hover": {
+              borderColor: "#cfcbc3",
+              backgroundColor: softSlate.surface,
+            },
           }}
-          size="large"
+          size="medium"
         >
           {formatMessage({ id: "logout" })}
         </Button>
@@ -164,8 +195,12 @@ const AdminNavItem = ({ id, title, url, onPageMove }: MenuProps) => {
       selected={location?.pathname.startsWith(url)}
       key={id}
       onClick={() => onPageMove(url, title)}
+      sx={{ py: 1 }}
     >
-      <ListItemText primary={title} />
+      <ListItemText
+        primary={title}
+        primaryTypographyProps={{ fontSize: 13.5, fontWeight: 500 }}
+      />
     </ListItemButton>
   )
 }

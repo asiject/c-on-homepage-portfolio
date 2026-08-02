@@ -24,11 +24,19 @@ import secureStorage from "../../utils/SecureStorage"
 import { titleState, naviState } from "../../recoils/layout"
 import { formatMessageId } from "../../utils/formatMessageId"
 
+const DEFAULT_INTERSECT_OPTION: IntersectionObserverInit = {
+  threshold: 0.5,
+  rootMargin: "0px",
+}
+
 const useIntersect = (
   onIntersect: (entry: IntersectionObserverEntry, observer: IntersectionObserver) => void,
-  option: IntersectionObserverInit = {},
+  option: IntersectionObserverInit = DEFAULT_INTERSECT_OPTION,
 ) => {
   const [ref, setRef] = useState<Element | null>(null)
+  const root = option.root ?? null
+  const threshold = option.threshold ?? DEFAULT_INTERSECT_OPTION.threshold
+  const rootMargin = option.rootMargin ?? DEFAULT_INTERSECT_OPTION.rootMargin
 
   const checkIntersect = useCallback(
     ([entry]: IntersectionObserverEntry[], observer: IntersectionObserver) => {
@@ -39,10 +47,10 @@ const useIntersect = (
 
   useEffect(() => {
     if (!ref) return
-    const observer = new IntersectionObserver(checkIntersect, { threshold: 0.5, rootMargin: "0px", ...option })
+    const observer = new IntersectionObserver(checkIntersect, { root, threshold, rootMargin })
     observer.observe(ref)
     return () => observer.disconnect()
-  }, [ref, checkIntersect, option.root, option.threshold, option.rootMargin])
+  }, [ref, checkIntersect, root, threshold, rootMargin])
 
   return setRef
 }
@@ -203,7 +211,7 @@ const MListLayout = ({
               >
                 <MenuIcon />
               </IconButton>
-              <Typography noWrap component="div" sx={{ flexGrow: 1, fontFamily: "Cafe24Ssurround", fontSize: "22px" }}>
+              <Typography noWrap component="div" sx={{ flexGrow: 1, fontSize: 16, fontWeight: 600, letterSpacing: "-0.02em" }}>
                 {menuTitle || title}
               </Typography>
               {iconList}

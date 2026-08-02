@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import type { ReactNode } from "react"
 import Toolbar from "@mui/material/Toolbar"
 import IconButton from "@mui/material/IconButton"
@@ -25,6 +25,16 @@ export interface SingleTableToolbarProps {
   setGamecode?: (code: string) => void
 }
 
+const makeButton = (obj: ToolbarAction) => (
+  <Tooltip key={obj.title} title={obj.title}>
+    <IconButton onClick={obj.click}>{obj.icon}</IconButton>
+  </Tooltip>
+)
+
+const drawToolTip = (tooltips?: ToolbarAction[]) => (
+  <Box sx={{ marginLeft: "auto" }}>{tooltips?.map(tooltip => makeButton(tooltip))}</Box>
+)
+
 export default function SingleTableToolbar({
   selected,
   onTooltips,
@@ -40,18 +50,17 @@ export default function SingleTableToolbar({
   setGamecode,
 }: SingleTableToolbarProps) {
   const [search, setSearch] = useState("")
-  const [category, setCategory] = useState("")
+  const [category, setCategory] = useState(type ?? "")
   const [game, setGame] = useState("")
+  const [prevType, setPrevType] = useState(type)
 
-  const makeButton = (obj: ToolbarAction) => (
-    <Tooltip key={obj.title} title={obj.title}>
-      <IconButton onClick={obj.click}>{obj.icon}</IconButton>
-    </Tooltip>
-  )
-
-  const drawToolTip = (tooltips?: ToolbarAction[]) => (
-    <Box sx={{ marginLeft: "auto" }}>{tooltips?.map(tooltip => makeButton(tooltip))}</Box>
-  )
+  // type prop 변경 시 category 동기화
+  if (type !== prevType) {
+    setPrevType(type)
+    if (type) {
+      setCategory(type)
+    }
+  }
 
   const handleSearch = () => {
     setKeyword?.(search)
@@ -79,13 +88,6 @@ export default function SingleTableToolbar({
     setGame(e.target.value)
     setGamecode?.(e.target.value)
   }
-
-  useEffect(() => {
-    if (type) {
-      setCategory(type)
-      setType?.(type)
-    }
-  }, [type, setType])
 
   return (
     <Toolbar

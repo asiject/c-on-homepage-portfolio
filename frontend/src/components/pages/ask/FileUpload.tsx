@@ -1,4 +1,4 @@
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useIntl } from "react-intl"
 import CloseIcon from "@mui/icons-material/Close"
 import { Box, Button, Dialog, IconButton } from "@mui/material"
@@ -16,6 +16,20 @@ interface FileUploadProps {
   onUploadListChange: (ids: string[]) => void
   delFileListRef: React.MutableRefObject<string[]>
   onError?: (message: string) => void
+}
+
+/** blob URL 생명주기를 effect에 묶음 (create/revoke 쌍) */
+const PreviewThumb = ({ file, alt }: { file: File; alt: string }) => {
+  const [url, setUrl] = useState<string | null>(null)
+
+  useEffect(() => {
+    const objectUrl = URL.createObjectURL(file)
+    setUrl(objectUrl)
+    return () => URL.revokeObjectURL(objectUrl)
+  }, [file])
+
+  if (!url) return null
+  return <Box component="img" src={url} alt={alt} />
 }
 
 const FileUpload = ({
@@ -71,7 +85,6 @@ const FileUpload = ({
         const newItems: UploadFileItem[] = uploaded.map((item, i) => ({
           ...item,
           file: validFiles[i],
-          result: URL.createObjectURL(validFiles[i]),
         }))
         onFileListChange([...fileList, ...newItems])
         onUploadListChange([...uploadList, ...newItems.map(item => item.fileid)])
@@ -116,7 +129,11 @@ const FileUpload = ({
             {fileList.map(item => (
               <Box key={item.fileid} sx={askStyles.fileListItem}>
                 <Box sx={{ display: "flex", alignItems: "center", flex: 1 }}>
-                  {item.result && <Box component="img" src={item.result} alt={item.filename} />}
+                  {item.file ? (
+                    <PreviewThumb file={item.file} alt={item.filename} />
+                  ) : item.result ? (
+                    <Box component="img" src={item.result} alt={item.filename} />
+                  ) : null}
                   <Box>{getFileDisplayName(item)}</Box>
                 </Box>
                 <IconButton aria-label="파일 삭제" onClick={() => handleDelete(item)}>

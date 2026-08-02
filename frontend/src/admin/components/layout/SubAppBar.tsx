@@ -5,14 +5,14 @@ interface SubAppBarProps {
   children?: ReactNode
 }
 
-export default function SubAppBar({ children }: SubAppBarProps) {
-  const styles = {
-    subAppBar: {
-      ".MuiBreadcrumbs-separator": {
-        margin: "0px",
-      },
+const styles = {
+  subAppBar: {
+    ".MuiBreadcrumbs-separator": {
+      margin: "0px",
     },
-  }
+  },
+}
 
+export default function SubAppBar({ children }: SubAppBarProps) {
   return <Box sx={styles.subAppBar}>{children}</Box>
 }

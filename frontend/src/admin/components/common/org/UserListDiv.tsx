@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react"
+import { Fragment, useState } from "react"
 import { useIntl } from "react-intl"
 import Dialog from "@mui/material/Dialog"
 import ListItemText from "@mui/material/ListItemText"
@@ -37,13 +37,18 @@ export default function UserListDiv({
   handleAdd,
   selectList,
 }: UserListDivProps) {
-  const [selected, setSelected] = useState<UserListItem[]>([])
+  const [selected, setSelected] = useState<UserListItem[]>(selectList)
+  const [wasOpen, setWasOpen] = useState(false)
   const [confirm, setConfirm] = useState(false)
   const { formatMessage } = useIntl()
 
-  useEffect(() => {
+  // 다이얼로그 open 시점에 selectList로 시드
+  if (open && !wasOpen) {
+    setWasOpen(true)
     setSelected(selectList)
-  }, [selectList])
+  } else if (!open && wasOpen) {
+    setWasOpen(false)
+  }
 
   const handleClose = () => {
     setOpen(false)

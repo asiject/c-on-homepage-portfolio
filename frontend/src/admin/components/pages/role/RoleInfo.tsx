@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react"
+import { useState, useMemo } from "react"
 import axios from "axios"
 import { useParams } from "react-router"
 import { useSnackbar } from "notistack"
@@ -53,14 +53,17 @@ export default function RoleInfo() {
   const { enqueueSnackbar } = useSnackbar()
   const params = useParams()
   const target = params?.id
+  const [prevTarget, setPrevTarget] = useState(target)
   const { data: roleUsers = [] } = useRoleUsersQuery(target)
   const { data: users = [] } = useUserListQuery()
   const { invalidateRoles } = useInvalidateAdminQueries()
 
-  useEffect(() => {
+  // role 변경 시 선택 초기화 (effect 없이 렌더 중 조정)
+  if (target !== prevTarget) {
+    setPrevTarget(target)
     setSelectedIds([])
     setMobileSelected([])
-  }, [target])
+  }
 
   const list: RoleUserRow[] = useMemo(
     () =>
@@ -107,10 +110,9 @@ export default function RoleInfo() {
     const idsToDelete = isMobile ? mobileSelected.map(u => u.id) : selectedIds
 
     await execute(async () => {
-      for (let i = 0, len = idsToDelete.length; i < len; i++) {
-        const value = idsToDelete[i]
-        await axios.delete(`/api/v1/admin/role/${target}/${value}`)
-      }
+      await Promise.all(
+        idsToDelete.map(value => axios.delete(`/api/v1/admin/role/${target}/${value}`)),
+      )
       await invalidateRoles()
       setSelectedIds([])
       setMobileSelected([])

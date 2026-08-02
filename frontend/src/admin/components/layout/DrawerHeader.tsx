@@ -7,8 +7,9 @@ export default function DrawerHeader({ children }: DrawerHeaderProps) {
       sx={{
         display: "flex",
         alignItems: "center",
-        padding: "8px 16px",
-        justifyContent: "flex-end",
+        padding: "16px 12px 12px 16px",
+        minHeight: 64,
+        justifyContent: "flex-start",
       }}
     >
       {children}

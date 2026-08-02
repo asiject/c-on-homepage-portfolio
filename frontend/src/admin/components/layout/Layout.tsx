@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { useIntl } from "react-intl"
 import { useRecoilValue } from "recoil"
 import { styled } from "@mui/material/styles"
@@ -11,6 +11,7 @@ import IconButton from "@mui/material/IconButton"
 import MenuIcon from "@mui/icons-material/Menu"
 import { useIsMobile } from "@/hooks/useResponsive"
 import type { LayoutProps, OpenProps } from "@/admin/types"
+import { softSlate } from "@/admin/theme/softSlate"
 
 import Lnb from "./Lnb"
 import { titleState } from "../../recoils/layout"
@@ -21,7 +22,7 @@ const drawerWidth = 240
 
 const Main = styled("main", { shouldForwardProp: prop => prop !== "open" })<OpenProps>(
   ({ theme, open }) => ({
-    backgroundColor: "#f5f5f5",
+    backgroundColor: softSlate.bg,
     minHeight: "100vh",
     height: "100%",
     flexGrow: 1,
@@ -62,19 +63,22 @@ const Layout = ({ children }: LayoutProps) => {
   const title = useRecoilValue(titleState)
   const isMobile = useIsMobile()
   const [open, setOpen] = useState(!isMobile)
+  const [prevIsMobile, setPrevIsMobile] = useState(isMobile)
   const { formatMessage } = useIntl()
   const titleId = SecureStorage.getItem("menuTitle") as string | null
   const menuTitle = titleId ? formatMessageId(formatMessage, titleId) : ""
 
-  useEffect(() => {
+  // 뷰포트 전환 시 drawer 기본 상태 동기화
+  if (isMobile !== prevIsMobile) {
+    setPrevIsMobile(isMobile)
     setOpen(!isMobile)
-  }, [isMobile])
+  }
 
   return (
-    <Box sx={{ display: "flex" }}>
+    <Box sx={{ display: "flex", fontFamily: softSlate.font }}>
       <CssBaseline />
-      <AppBar position="fixed" open={open}>
-        <Toolbar>
+      <AppBar position="fixed" open={open} elevation={0} color="transparent">
+        <Toolbar sx={{ minHeight: 56 }}>
           <IconButton
             color="inherit"
             aria-label="open drawer"
@@ -84,14 +88,18 @@ const Layout = ({ children }: LayoutProps) => {
           >
             <MenuIcon />
           </IconButton>
-          <Typography noWrap component="div" sx={{ fontFamily: "Cafe24Ssurround", fontSize: "22px" }}>
+          <Typography
+            noWrap
+            component="div"
+            sx={{ fontSize: 16, fontWeight: 600, letterSpacing: "-0.02em", color: softSlate.ink }}
+          >
             {menuTitle || title}
           </Typography>
         </Toolbar>
       </AppBar>
       <Lnb open={open} setOpen={setOpen} />
       <Main open={open}>
-        <Box sx={{ padding: "0px 8px", minHeight: 64 }} />
+        <Box sx={{ padding: "0px 8px", minHeight: 56 }} />
         {children}
       </Main>
     </Box>

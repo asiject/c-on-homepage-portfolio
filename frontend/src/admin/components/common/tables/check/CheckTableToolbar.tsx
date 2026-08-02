@@ -18,6 +18,22 @@ interface CheckTableToolbarProps {
   showTooltip?: boolean
 }
 
+const makeButton = (obj: ExtendedToolbarAction) => (
+  <span key={obj.title}>
+    {obj.type ? (
+      <Box onClick={obj.click}>{obj.icon}</Box>
+    ) : (
+      <Tooltip title={obj.title}>
+        <IconButton onClick={obj.click} aria-label={obj.title}>
+          {obj.icon}
+        </IconButton>
+      </Tooltip>
+    )}
+  </span>
+)
+
+const drawToolTip = (tooltips?: ExtendedToolbarAction[]) => tooltips?.map(tooltip => makeButton(tooltip))
+
 export default function CheckTableToolbar({
   title,
   numSelected,
@@ -26,22 +42,6 @@ export default function CheckTableToolbar({
   showTooltip,
 }: CheckTableToolbarProps) {
   const { formatMessage } = useIntl()
-
-  const makeButton = (obj: ExtendedToolbarAction) => (
-    <span key={obj.title}>
-      {obj.type ? (
-        <Box onClick={obj.click}>{obj.icon}</Box>
-      ) : (
-        <Tooltip title={obj.title}>
-          <IconButton onClick={obj.click} aria-label={obj.title}>
-            {obj.icon}
-          </IconButton>
-        </Tooltip>
-      )}
-    </span>
-  )
-
-  const drawToolTip = (tooltips?: ExtendedToolbarAction[]) => tooltips?.map(tooltip => makeButton(tooltip))
 
   return (
     <Toolbar

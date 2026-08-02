@@ -11,17 +11,18 @@ export interface EditToolbarProps {
   title?: string
 }
 
+const makeButton = (obj: ToolbarAction) => (
+  <Tooltip key={obj.title} title={obj.title}>
+    <IconButton onClick={obj.click} aria-label={obj.title}>
+      {obj.icon}
+    </IconButton>
+  </Tooltip>
+)
+
+const drawToolTip = (tooltips?: ToolbarAction[]) => tooltips?.map(tooltip => makeButton(tooltip))
+
 /** Account/Notice/Faq/Ask 공통 편집 툴바 */
 export default function EditToolbar({ selected, onTooltips, offTooltips, title }: EditToolbarProps) {
-  const makeButton = (obj: ToolbarAction) => (
-    <Tooltip key={obj.title} title={obj.title}>
-      <IconButton onClick={obj.click} aria-label={obj.title}>
-        {obj.icon}
-      </IconButton>
-    </Tooltip>
-  )
-
-  const drawToolTip = (tooltips?: ToolbarAction[]) => tooltips?.map(tooltip => makeButton(tooltip))
 
   return (
     <Toolbar

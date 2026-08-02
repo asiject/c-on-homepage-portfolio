@@ -1,3 +1,3 @@
-import en from "./en.jsx";
-import ko from "./ko.jsx";
-export { ko, en };
+import en from "./en"
+import ko from "./ko"
+export { ko, en }

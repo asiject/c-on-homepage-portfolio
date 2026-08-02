@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react"
+import React, { useEffect, useState, useRef, useReducer } from "react"
 import axios from "axios"
 import { useSnackbar } from "notistack"
 import { useParams, useNavigate } from "react-router"
@@ -36,25 +36,64 @@ export default function FaqWrite() {
   const params = useParams()
   const navigate = useNavigate()
   const faqid = params?.id
-  const [sortno, setSortno] = useState(1)
-  const [question, setQuestion] = useState("")
-  const [category, setCategory] = useState("")
   const { register, handleSubmit } = useForm<FaqWriteForm>()
   const { data: faqData } = useFaqDetailQuery(faqid)
   const { invalidateFaqs } = useInvalidateAdminQueries()
 
   const textFocus = useRef(null)
-  const [content, setContent] = useState("")
+  const [draft, dispatchDraft] = useReducer(
+    (
+      state: { question: string; content: string; category: string; sortno: number },
+      action:
+        | { type: "load"; question: string; content: string; category: string; sortno: number }
+        | { type: "question"; value: string }
+        | { type: "content"; value: string }
+        | { type: "category"; value: string }
+        | { type: "sortno"; value: number },
+    ) => {
+      switch (action.type) {
+        case "load":
+          return {
+            question: action.question,
+            content: action.content,
+            category: action.category,
+            sortno: action.sortno,
+          }
+        case "question":
+          return { ...state, question: action.value }
+        case "content":
+          return { ...state, content: action.value }
+        case "category":
+          return { ...state, category: action.value }
+        case "sortno":
+          return { ...state, sortno: action.value }
+        default:
+          return state
+      }
+    },
+    { question: "", content: "", category: "", sortno: 1 },
+  )
+  const { question, content, category, sortno } = draft
+  const setQuestion = (value: string) => dispatchDraft({ type: "question", value })
+  const setContent = (value: React.SetStateAction<string>) => {
+    const next = typeof value === "function" ? value(draft.content) : value
+    dispatchDraft({ type: "content", value: next })
+  }
+  const setCategory = (value: string) => dispatchDraft({ type: "category", value })
+  const setSortno = (value: number) => dispatchDraft({ type: "sortno", value })
   const [contentFileList, setContentFileList] = useState<string[]>([])
   const [, setClipTempGroupList] = useState<ClipTempFile[]>([])
   const [, setClipTempImageList] = useState<ClipTempImage[]>([])
 
   useEffect(() => {
     if (!faqData) return
-    setQuestion(unescape(String(faqData.question ?? "")))
-    setContent(unescape(String(faqData.answer ?? "")))
-    setCategory(String(faqData.category ?? ""))
-    setSortno(Number(faqData.sortno ?? 1))
+    dispatchDraft({
+      type: "load",
+      question: unescape(String(faqData.question ?? "")),
+      content: unescape(String(faqData.answer ?? "")),
+      category: String(faqData.category ?? ""),
+      sortno: Number(faqData.sortno ?? 1),
+    })
   }, [faqData])
 
   const handleDelete = async () => {

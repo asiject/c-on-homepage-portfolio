@@ -3,9 +3,9 @@ import { useLocation } from "react-router-dom"
 import { RecoilRoot, useRecoilValue, useSetRecoilState } from "recoil"
 import { IntlProvider } from "react-intl"
 import { SnackbarProvider } from "notistack"
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query"
 import { Fade } from "@mui/material"
-import { ThemeProvider, createTheme } from "@mui/material/styles"
+import { ThemeProvider } from "@mui/material/styles"
 import { addMinutes } from "date-fns"
 import axios from "axios"
 
@@ -17,10 +17,24 @@ import { mockStoreApi } from "./mocks/mockStore"
 import { localeState, userState } from "./recoils/layout"
 import SecureStorage from "./utils/SecureStorage"
 import { checkExpiredToken, parseJwt } from "./utils/JwtUtils"
+import { adminTheme } from "./theme/softSlate"
 import type { AuthToken, Locale } from "./types"
 
 if (import.meta.env.VITE_USE_MOCK === "true") {
   setupMock()
+}
+
+const SOFT_SLATE_FONT_HREF =
+  "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"
+
+const ensureSoftSlateFonts = () => {
+  if (typeof document === "undefined") return
+  if (document.getElementById("admin-soft-slate-fonts")) return
+  const link = document.createElement("link")
+  link.id = "admin-soft-slate-fonts"
+  link.rel = "stylesheet"
+  link.href = SOFT_SLATE_FONT_HREF
+  document.head.appendChild(link)
 }
 
 const queryClient = new QueryClient({
@@ -28,35 +42,6 @@ const queryClient = new QueryClient({
     queries: {
       refetchOnWindowFocus: false,
       retry: 0,
-    },
-  },
-})
-
-const adminTheme = createTheme({
-  palette: {
-    primary: {
-      main: "#505050",
-      contrastText: "#FFFFFF",
-    },
-    secondary: {
-      main: "#E5EECB",
-      contrastText: "#FFFFFF",
-    },
-    warning: {
-      main: "#F4863B",
-      contrastText: "#FFFFFF",
-    },
-    gray: {
-      main: "#aaaaaa",
-      contrastText: "#FFFFFF",
-    },
-    "button.primary": {
-      main: "#FFFFFF",
-      contrastText: "#9BD2C6",
-    },
-    button: {
-      main: "#FFFFFF",
-      contrastText: "#000000",
     },
   },
 })
@@ -74,29 +59,38 @@ const mergeLocaleMessages = () => {
 const TokenRefreshListener = () => {
   const location = useLocation()
   const setLoginUser = useSetRecoilState(userState)
+  const token = SecureStorage.getItem("token") as AuthToken | null
+  const idToken = token?.id_token
+  const refreshToken = token?.refresh_token
 
-  useEffect(() => {
-    const token = SecureStorage.getItem("token") as AuthToken | null
-    if (!token?.id_token) return
-
-    const { id_token, refresh_token } = token
-    const isExpired = checkExpiredToken(id_token)
-
-    if (isExpired) {
-      setLoginUser(null)
-      SecureStorage.removeItem("#user")
-      SecureStorage.removeItem("token")
-      return
-    }
-
-    const { exp } = parseJwt(id_token)
+  const isExpired = idToken ? checkExpiredToken(idToken) : false
+  const shouldRefresh = (() => {
+    if (!idToken || !refreshToken || isExpired) return false
+    const { exp } = parseJwt(idToken)
     const checkTime = addMinutes(new Date(), 30).getTime()
-    if (String(exp) < String(checkTime) && refresh_token) {
-      axios.post("/api/v1/refreshToken", { refresh_token }).then(({ data }) => {
-        SecureStorage.setItem("token", data)
-      })
-    }
-  }, [location.pathname, setLoginUser])
+    return String(exp) < String(checkTime)
+  })()
+
+  // 만료 토큰 정리 (fetch 없음)
+  useEffect(() => {
+    if (!idToken || !isExpired) return
+    setLoginUser(null)
+    SecureStorage.removeItem("#user")
+    SecureStorage.removeItem("token")
+  }, [idToken, isExpired, setLoginUser])
+
+  // 갱신은 Query 레이어로 (effect 내 fetch 회피)
+  useQuery({
+    queryKey: ["admin", "token-refresh", location.pathname],
+    queryFn: async () => {
+      const { data } = await axios.post("/api/v1/refreshToken", { refresh_token: refreshToken })
+      SecureStorage.setItem("token", data)
+      return data
+    },
+    enabled: shouldRefresh,
+    staleTime: 60_000,
+    retry: 0,
+  })
 
   return null
 }
@@ -104,6 +98,10 @@ const TokenRefreshListener = () => {
 const AdminProviders = () => {
   const locale = useRecoilValue(localeState) as Locale
   const [messages, setMessages] = useState(mergeLocaleMessages)
+
+  useEffect(() => {
+    ensureSoftSlateFonts()
+  }, [])
 
   useEffect(() => {
     const handleLocaleUpdate = () => setMessages(mergeLocaleMessages())
