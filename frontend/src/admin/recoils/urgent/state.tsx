@@ -1,10 +1,11 @@
-import {atom} from "recoil";
+import { atom } from "recoil"
 
 export const urgentNoticeState = atom({
-  key: "urgentNoticeState",
+  key: "admin/urgentNoticeState",
   default: [],
-});
+})
+
 export const urgentTerminateState = atom({
-  key: "urgentTerminateState",
+  key: "admin/urgentTerminateState",
   default: [],
-});
+})

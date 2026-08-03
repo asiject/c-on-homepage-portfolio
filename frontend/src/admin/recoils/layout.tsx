@@ -3,22 +3,22 @@ import SecureStorage from "../utils/SecureStorage"
 import type { AdminUser, AuthToken, Locale } from "@/admin/types"
 
 export const titleState = atom<string | null>({
-  key: "titleState",
+  key: "admin/titleState",
   default: null,
 })
 
 export const localeState = atom<Locale>({
-  key: "localeState",
+  key: "admin/localeState",
   default: (SecureStorage.getItem("locale") as Locale | null) ?? "ko",
 })
 
 export const userState = atom<AdminUser | null>({
-  key: "userState",
+  key: "admin/userState",
   default: SecureStorage.getItem("#user") as AdminUser | null,
 })
 
 export const naviState = atom<Record<string, string>>({
-  key: "naviState",
+  key: "admin/naviState",
   default: {},
 })
 
