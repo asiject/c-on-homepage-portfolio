@@ -1,18 +1,28 @@
 # C-ON Homepage
 
+> 상태: **Portfolio demo** (Mock API) · Production 백엔드 미연동
+
 C-ON 메타버스 소셜 앱의 **공식 홈페이지 + Admin** 프론트엔드 (React · TypeScript · Vite).
+
+## Requirements
+
+- Node.js **20+** (권장 LTS), npm 10+
+- OS: Windows / macOS / Linux (Git Bash 또는 동등한 셸)
 
 ## Quick Start
 
 ```bash
-cd frontend
-cp .env.example .env   # VITE_USE_MOCK=true
+git clone https://github.com/asiject/c-on-homepage-portfolio.git
+cd c-on-homepage-portfolio/frontend
+cp .env.example .env   # VITE_USE_MOCK=true, VITE_STORAGE_KEY 확인
 npm install
-npm run dev            # http://localhost:3010
+npm run dev            # → http://localhost:3010
 ```
 
 - 홈페이지: `/`
 - Admin 데모: `/admin` → **데모 로그인**
+
+로컬 env는 `.env.example` 복사로 충분. 배포 시 `VITE_STORAGE_KEY`는 Vercel 대시보드 env에만 설정 (커밋 금지).
 
 ## Scripts
 
@@ -24,6 +34,14 @@ npm run dev            # http://localhost:3010
 | `npm run test:run` | Vitest 단위 테스트 |
 | `npm run test:e2e` | Playwright smoke (`/`, `/admin`) |
 | `npm run doctor` | React Doctor 품질 분석 |
+
+## Troubleshooting
+
+| 증상 | 확인 |
+|------|------|
+| 포트 사용 중 | `frontend/vite.config.ts`의 3010, 또는 해당 프로세스 종료 |
+| API / 로그인 실패 | `.env`에 `VITE_USE_MOCK=true`, `VITE_STORAGE_KEY` 존재 여부 |
+| `VITE_STORAGE_KEY` 관련 오류 | `.env.example`을 다시 복사했는지 확인 |
 
 ## Vercel Deploy (포트폴리오 데모)
 

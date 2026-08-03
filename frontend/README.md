@@ -1,11 +1,11 @@
 # C-ON Service Homepage + Admin
 
+> 상태: **Portfolio demo** (Mock API) · Production 백엔드 미연동  
 > 기독교 메타버스 소셜 앱 **C-ON**의 공식 홈페이지 · 관리자 콘솔  
 > React 18 · TypeScript · Vite · TanStack Query · Recoil · MUI
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-6-646CFF)](https://vitejs.dev/)
-[![Vitest](https://img.shields.io/badge/Vitest-pass-green)](https://vitest.dev/)
 
 ---
 
@@ -67,6 +67,15 @@ frontend/
 └── .env.example
 ```
 
+### 코드 진입점
+
+| 영역 | 파일 |
+|------|------|
+| Homepage 라우트 | `src/App.tsx` |
+| Admin 루트 | `src/admin/AdminRoot.tsx` |
+| Homepage Mock | `src/api/mock/data.ts` |
+| Admin Mock | `src/admin/mocks/` (`mockStore`, `mockHandlers`) |
+
 ### 설계 하이라이트 (v2)
 
 | Before | After |
@@ -81,6 +90,11 @@ frontend/
 
 ---
 
+## Requirements
+
+- Node.js **20+** (권장 LTS), npm 10+
+- OS: Windows / macOS / Linux (Git Bash 또는 동등한 셸)
+
 ## 시작하기
 
 ```bash
@@ -93,6 +107,8 @@ npm run dev
 - Homepage: [http://localhost:3010](http://localhost:3010)
 - Admin: [http://localhost:3010/admin](http://localhost:3010/admin) → **데모 로그인**
 
+로컬은 `.env.example` 값으로 충분. 배포용 `VITE_STORAGE_KEY`는 Vercel 대시보드 env에만 설정 (커밋 금지).
+
 ### 환경 변수
 
 | 변수 | 설명 | 기본 |
@@ -100,7 +116,9 @@ npm run dev
 | `VITE_STORAGE_KEY` | sessionStorage 난독화 키 (민감 토큰 저장 금지) | (필수) |
 | `VITE_USE_MOCK` | Mock API | `true` |
 | `VITE_API_BASE_URL` | Mock off 시 API base | `` |
-| `VITE_GOOGLE_LOGIN_URL` | 실서버 Google OAuth (선택) | `/login/google` |
+| `VITE_GOOGLE_LOGIN_URL` | 실서버 Google OAuth 리다이렉트 (선택) | `/login/google` |
+
+스키마: [`.env.example`](./.env.example)
 
 ### 스크립트
 
@@ -116,6 +134,14 @@ npm run dev
 
 E2E 최초: `npx playwright install chromium`  
 Preview URL: `PLAYWRIGHT_BASE_URL=https://... npm run test:e2e`
+
+### Troubleshooting
+
+| 증상 | 확인 |
+|------|------|
+| 포트 사용 중 | `vite.config.ts`의 3010, 또는 해당 프로세스 종료 |
+| API / 로그인 실패 | `.env`에 `VITE_USE_MOCK=true`, `VITE_STORAGE_KEY` 존재 여부 |
+| `VITE_STORAGE_KEY` 관련 오류 | `.env.example`을 다시 복사했는지 확인 |
 
 ---
 
@@ -163,4 +189,5 @@ Preview URL: `PLAYWRIGHT_BASE_URL=https://... npm run test:e2e`
 
 ---
 
-© 2022 CCC VLM. All rights Reserved.
+© 2022 CCC VLM. All rights reserved.  
+포트폴리오·데모 전용 — 별도 `LICENSE` 없음 (무단 재배포 금지).
