@@ -11,7 +11,7 @@ import { adminApi } from "../../../api/resources"
 import { useInvalidateAdminQueries, useRoleListQuery } from "../../../hooks/useAdminQueries"
 
 import AddRoleDiv from "./div/AddRoleDiv"
-import ConfirmDialog from "../../common/dialog/Confirm"
+import ConfirmDialog, { openConfirm } from "../../common/dialog/Confirm"
 import SingleTable from "../../common/tables/single/SingleTable"
 import MListLayout from "../../layout/MListLayout"
 import { execute } from "../../../utils/Executor"
@@ -108,11 +108,11 @@ export default function RoleList() {
     const data = await adminApi.getRoleUsers(roleId)
     const size = data?.length ?? 0
     if (size === 0) {
-      setDelAlert(true)
+      openConfirm(setDelAlert)
     } else {
       setTitle(formatMessage({ id: "common.info" }))
       setContent(formatMessage({ id: "error.account.delete" }))
-      setSAlert(true)
+      openConfirm(setSAlert)
     }
   }
 

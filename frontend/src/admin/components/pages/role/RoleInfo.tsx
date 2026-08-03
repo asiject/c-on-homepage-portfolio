@@ -16,7 +16,7 @@ import {
 import CheckTable from "../../common/tables/check/CheckTable"
 import MViewLayout from "../../layout/MViewLayout"
 import UserListDiv from "../../common/org/UserListDiv"
-import ConfirmDialog from "../../common/dialog/Confirm"
+import ConfirmDialog, { openConfirm } from "../../common/dialog/Confirm"
 import { execute } from "../../../utils/Executor"
 
 interface RoleUserRow extends CheckTableRow {
@@ -145,7 +145,7 @@ export default function RoleInfo() {
       title: "Delete",
       icon: <DeleteIcon />,
       click: () => {
-        setAlert(true)
+        openConfirm(setAlert)
       },
     },
   ]

@@ -14,7 +14,7 @@ import { useInvalidateAdminQueries, useUserDetailQuery } from "@/admin/hooks/use
 import UserView from "./UserView"
 import AccountEditToolbar from "./toolbar/AccountEditToolbar"
 import MViewLayout from "../../layout/MViewLayout"
-import ConfirmDialog from "../../common/dialog/Confirm"
+import ConfirmDialog, { openConfirm } from "../../common/dialog/Confirm"
 import { userState } from "../../../recoils/layout"
 import { execute } from "../../../utils/Executor"
 
@@ -99,7 +99,7 @@ export default function AccountInfo() {
             title: "Delete",
             icon: <DeleteIcon />,
             click: () => {
-              setAlert(true)
+              openConfirm(setAlert)
             },
           } as ToolbarAction,
         ]

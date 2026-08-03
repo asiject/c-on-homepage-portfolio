@@ -11,7 +11,7 @@ import type { MobileListItem, TableHeadCell, ToolbarAction } from "@/admin/types
 import { useBlacklistQuery, useInvalidateAdminQueries } from "@/admin/hooks/useAdminQueries"
 
 import AddBlacklistDiv from "./div/AddBlacklistDiv"
-import ConfirmDialog from "../../common/dialog/Confirm"
+import ConfirmDialog, { openConfirm } from "../../common/dialog/Confirm"
 import SingleTable from "../../common/tables/single/SingleTable"
 import MListLayout from "../../layout/MListLayout"
 import { execute } from "../../../utils/Executor"
@@ -139,7 +139,7 @@ export default function Blacklist() {
       title: "Delete",
       icon: <DeleteIcon />,
       click: () => {
-        setDelAlert(true)
+        openConfirm(setDelAlert)
       },
     },
   ]

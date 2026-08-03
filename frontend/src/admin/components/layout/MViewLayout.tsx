@@ -27,7 +27,7 @@ import { titleState } from "../../recoils/layout";
 import Navigation from "../pages/mobile/common/Navigation";
 import NoData from "../pages/mobile/common/NoData";
 import secureStorage from "../../utils/SecureStorage";
-import ConfirmDialog from "../common/dialog/Confirm";
+import ConfirmDialog, { openConfirm } from "../common/dialog/Confirm"
 
 import type { MViewLayoutProps } from "@/admin/types"
 
@@ -74,7 +74,7 @@ export default function MViewLayout({
       location.pathname.endsWith("/edit") ||
       location.pathname.endsWith("/new")
     ) {
-      setReload(true);
+      openConfirm(setReload);
     } else {
       historyBack();
     }

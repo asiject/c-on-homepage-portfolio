@@ -12,7 +12,7 @@ import { useInvalidateAdminQueries, useNoticeDetailQuery } from "@/admin/hooks/u
 
 import NoticeEditToolbar from "./toolbar/NoticeEditToolbar"
 import MViewLayout from "../../layout/MViewLayout"
-import ConfirmDialog from "../../common/dialog/Confirm"
+import ConfirmDialog, { openConfirm } from "../../common/dialog/Confirm"
 import { execute } from "../../../utils/Executor"
 import formatDate from "../../../utils/formatDate"
 import { unescape } from "../../../utils/XSSFilter"
@@ -132,7 +132,7 @@ export default function NoticeDetail() {
       title: "Delete",
       icon: <DeleteIcon />,
       click: () => {
-        setAlert(true)
+        openConfirm(setAlert)
       },
     },
   ]

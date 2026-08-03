@@ -13,7 +13,7 @@ import { useInvalidateAdminQueries, useMenuListQuery } from "@/admin/hooks/useAd
 import AddMenuDiv from "./div/AddMenuDiv"
 import SingleTable from "../../common/tables/single/SingleTable"
 import MListLayout from "../../layout/MListLayout"
-import ConfirmDialog from "../../common/dialog/Confirm"
+import ConfirmDialog, { openConfirm } from "../../common/dialog/Confirm"
 import { execute } from "../../../utils/Executor"
 import { formatMessageId, normalizeMenuTitleId, buildMenuUrl } from "../../../utils/formatMessageId"
 
@@ -139,7 +139,7 @@ export default function MenuList() {
   ]
 
   const onPrevDelete = () => {
-    setDelAlert(true)
+    openConfirm(setDelAlert)
   }
 
   const onTooltips: ToolbarAction[] = [

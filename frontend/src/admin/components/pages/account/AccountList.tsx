@@ -14,7 +14,7 @@ import { useInvalidateAdminQueries, useUserListQuery } from "@/admin/hooks/useAd
 
 import SingleTable from "../../common/tables/single/SingleTable"
 import MListLayout from "../../layout/MListLayout"
-import ConfirmDialog from "../../common/dialog/Confirm"
+import ConfirmDialog, { openConfirm } from "../../common/dialog/Confirm"
 import { userState } from "../../../recoils/layout"
 import { execute } from "../../../utils/Executor"
 import { userFilter } from "../../../utils/FilterCondition"
@@ -135,7 +135,7 @@ export default function AccountList() {
             title: "Delete",
             icon: <DeleteIcon />,
             click: () => {
-              setAlert(true)
+              openConfirm(setAlert)
             },
           } as ToolbarAction,
         ]
@@ -145,7 +145,7 @@ export default function AccountList() {
       icon: <CancelIcon />,
       click: () => {
         if (location.pathname.endsWith("/edit") || location.pathname.endsWith("/new")) {
-          setReload(true)
+          openConfirm(setReload)
         } else {
           onCancel()
         }

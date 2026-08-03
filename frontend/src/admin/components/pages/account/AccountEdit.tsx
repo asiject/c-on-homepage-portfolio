@@ -14,7 +14,7 @@ import UserEdit from "./UserEdit"
 import AccountEditToolbar from "./toolbar/AccountEditToolbar"
 import MViewLayout from "../../layout/MViewLayout"
 import { execute } from "../../../utils/Executor"
-import ConfirmDialog from "../../common/dialog/Confirm"
+import ConfirmDialog, { openConfirm } from "../../common/dialog/Confirm"
 
 interface UserFormData {
   userid?: string
@@ -94,7 +94,7 @@ export default function AccountEdit() {
       icon: <CancelIcon />,
       click: () => {
         if (location.pathname.endsWith("/edit") || location.pathname.endsWith("/new")) {
-          setReload(true)
+          openConfirm(setReload)
         } else {
           onCancel()
         }

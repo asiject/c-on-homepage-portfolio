@@ -14,7 +14,7 @@ import Slide from "@mui/material/Slide"
 import { Checkbox } from "@mui/material"
 import CheckIcon from "@mui/icons-material/Check"
 
-import ConfirmDialog from "../dialog/Confirm"
+import ConfirmDialog, { openConfirm } from "../dialog/Confirm"
 
 interface UserListItem {
   id: string | number
@@ -66,7 +66,7 @@ export default function UserListDiv({
   }
 
   const handleSubmit = () => {
-    setConfirm(true)
+    openConfirm(setConfirm)
   }
 
   const menuList = userList?.map(u => {

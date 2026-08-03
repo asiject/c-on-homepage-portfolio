@@ -6,7 +6,7 @@ import axios from "axios"
 import { useRecoilState } from "recoil"
 import Error from "../../common/Error"
 import Loading from "../../common/Loading"
-import ConfirmDialog from "../../common/dialog/Confirm"
+import ConfirmDialog, { openConfirm } from "../../common/dialog/Confirm"
 import { useUrgentNoticeQuery } from "../../../recoils/urgent/useUrgentQueries"
 import { userState } from "../../../recoils/layout"
 import { softSlate } from "@/admin/theme/softSlate"
@@ -43,11 +43,11 @@ const Dashboard = () => {
   const noticeCount = data?.length ?? 0
 
   const handleNoticeKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") setOpen(true)
+    if (e.key === "Enter") openConfirm(setOpen)
   }
 
   const handleTerminateKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") setOpen2(true)
+    if (e.key === "Enter") openConfirm(setOpen2)
   }
 
   const sendNotice = async () => {
@@ -93,7 +93,7 @@ const Dashboard = () => {
               <Button
                 variant="contained"
                 color="primary"
-                onClick={() => setOpen(true)}
+                onClick={() => openConfirm(setOpen)}
                 sx={{ ml: 1, height: 40, px: 2, whiteSpace: "nowrap" }}
               >
                 긴급공지
@@ -134,7 +134,7 @@ const Dashboard = () => {
             <Button
               variant="contained"
               color="warning"
-              onClick={() => setOpen2(true)}
+              onClick={() => openConfirm(setOpen2)}
               sx={{ ml: 1, height: 40, px: 2, whiteSpace: "nowrap" }}
             >
               강제종료
