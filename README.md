@@ -2,6 +2,13 @@
 
 > 상태: **Portfolio demo** (Mock API) · Production 백엔드 미연동
 
+## 이력서 문장
+
+- 기독교 메타버스 앱 C-ON의 공식 홈페이지와 관리자 콘솔을 React·TypeScript SPA로 구현하고, 공지·FAQ·문의 CRUD를 Mock과 실서버로 전환 가능한 API 계층에 연결했습니다.
+- TanStack Query·Recoil로 상태를 분리하고 XSS 방어, Vitest·Playwright, Lighthouse(홈 A11y 88 / Admin A11y 98)를 갖춘 공개 데모입니다.
+
+Live: https://c-on-homepage-portfolio.vercel.app
+
 C-ON 메타버스 소셜 앱의 **공식 홈페이지 + Admin** 프론트엔드 (React · TypeScript · Vite).
 
 ## Requirements
